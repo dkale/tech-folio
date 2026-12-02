@@ -12,6 +12,7 @@
 - [Memory Management and Garbage Collection Interview Questions](!!%20Interview%20Questions_%20Memory%20Management%20%26%20Garbage%20Collection.md)
 - [.NET and C# Interview Questions](!!!%20.NET%20%26%20C%23%20Interview%20Questions%20-%20FINAL%20VERSION%20!!!.md)
 - [ASP.NET Core Dependency Injection](!!!!%20ASP.NET%20Core%20Dependency%20Injection%20-%20Explanation%20!!!!.md)
+- [.NET Concepts: Miscellaneous](.NET%20Concepts_%20Miscellaneous.md)
 - [.NET Memory Management: Basics](%E2%9C%94%20.NET%20Memory%20Management_%20Basics.md)
 - [.NET Memory Management: Dispose Pattern - Article 1](%E2%9C%94%20.NET%20Memory%20Management_%20Dispose%20Pattern%20-%20Article%201.md)
 - [.NET Memory Management: Dispose Pattern - Article 2](%E2%9C%94%20.NET%20Memory%20Management_%20Dispose%20Pattern%20-%20Article%202.md)

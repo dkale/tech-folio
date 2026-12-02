@@ -18,6 +18,7 @@ A practical, Markdown-first reference for software engineering topics, patterns,
 - [eBooks](eBooks/index.md)
 - [Interview Questions](interview-questions/index.md)
 - [Object-Oriented Programming](oops%20concepts/index.md)
+- [Programming Problems](programming-problems/index.md)
 - [RavenDB](RavenDb/index.md)
 - [React](react/index.md)
 - [Security](security/index.md)
