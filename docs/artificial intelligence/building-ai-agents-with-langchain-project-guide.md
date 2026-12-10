@@ -1,6 +1,45 @@
 # Building AI Agents with LangChain — Project Guide
 
-## 1. Why build an AI agent?
+> A practical guide to choosing, designing, building, and evaluating LangChain-based AI agents, with an emphasis on a portfolio-focused project.
+
+## Table of Contents
+
+- [Why Build an AI Agent](#why-build-an-ai-agent)
+- [What Makes a Good Agent Project](#what-makes-a-good-agent-project)
+  - [Weak Example](#weak-example)
+  - [Stronger Example](#stronger-example)
+- [Candidate AI Agent Projects](#candidate-ai-agent-projects)
+  - [AI Cloud Architecture Agent](#ai-cloud-architecture-agent)
+  - [AI Software Engineering Agent](#ai-software-engineering-agent)
+  - [AI Business Intelligence Agent](#ai-business-intelligence-agent)
+  - [AI Security Investigation Agent](#ai-security-investigation-agent)
+  - [AI Recruitment / Candidate Evaluation Agent](#ai-recruitment--candidate-evaluation-agent)
+  - [AI Contract / Policy Analysis Agent](#ai-contract--policy-analysis-agent)
+  - [AI Travel Planning Agent](#ai-travel-planning-agent)
+- [The Strongest Project Direction](#the-strongest-project-direction)
+  - [Autonomous Software Maintenance / SRE Agent](#autonomous-software-maintenance--sre-agent)
+  - [Example](#example)
+- [A More Ambitious Version: Production Simulator](#a-more-ambitious-version-production-simulator)
+- [Multi-Agent Extension](#multi-agent-extension)
+- [The Portfolio Management Project](#the-portfolio-management-project)
+- [The Portfolio Query Agent](#the-portfolio-query-agent)
+- [Example of Agentic Portfolio Reasoning](#example-of-agentic-portfolio-reasoning)
+- [A Useful Architecture for the Portfolio Agent](#a-useful-architecture-for-the-portfolio-agent)
+- [A Useful Second Phase: Financial Documents](#a-useful-second-phase-financial-documents)
+- [The Recommended Technology Stack](#the-recommended-technology-stack)
+- [Recommended Learning Progression](#recommended-learning-progression)
+- [Why the Portfolio Agent Is a Good First Project](#why-the-portfolio-agent-is-a-good-first-project)
+- [What Should and Shouldn't Be Delegated to the LLM](#what-should-and-shouldnt-be-delegated-to-the-llm)
+  - [Good Use of LLM](#good-use-of-llm)
+  - [Good Use of Normal Code](#good-use-of-normal-code)
+- [The Deeper Lesson About Agents](#the-deeper-lesson-about-agents)
+- [Final Project Direction](#final-project-direction)
+  - [Phase 1 — Portfolio Query Agent](#phase-1--portfolio-query-agent)
+  - [Phase 2 — Portfolio Intelligence](#phase-2--portfolio-intelligence)
+  - [Phase 3 — Stateful Agent](#phase-3--stateful-agent)
+  - [Phase 4 — Production Engineering](#phase-4--production-engineering)
+
+## Why Build an AI Agent
 
 A useful AI agent is more than a chatbot that generates an answer.
 
@@ -45,9 +84,9 @@ If ChatGPT can answer the question directly from the prompt and its existing kno
 
 A stronger agent project involves a goal that requires interaction with external systems, multiple steps, state, decisions, retries, or actions.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 2. What makes a good agent project?
+## What Makes a Good Agent Project
 
 A strong agent use case generally has several of these characteristics:
 
@@ -60,25 +99,25 @@ A strong agent use case generally has several of these characteristics:
 7. The agent may need human approval for important actions.
 8. The agent's performance can be evaluated with objective metrics.
 
-### Weak example
+### Weak Example
 
 > "Analyze my company's architecture."
 
 ChatGPT can often do this directly.
 
-### Stronger example
+### Stronger Example
 
 > "Investigate why our production system is failing, inspect evidence across several systems, identify the likely root cause, create a remediation plan, implement the fix in a branch, run tests, and create a PR for human approval."
 
 The second problem naturally requires agentic behaviour.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 3. Candidate AI agent projects
+## Candidate AI Agent Projects
 
 Several project ideas were considered.
 
-## 3.1 AI Cloud Architecture Agent
+### AI Cloud Architecture Agent
 
 The agent takes a business requirement and designs an Azure architecture.
 
@@ -119,15 +158,14 @@ This demonstrates:
 - Evaluation
 - Architecture reasoning
 
-### Assessment
+#### Assessment
 
 Portfolio value: Very high  
 Difficulty: High  
 Fit for an experienced Azure developer: Excellent
 
----
 
-## 3.2 AI Software Engineering Agent
+### AI Software Engineering Agent
 
 Build an AI engineer that works on an actual Git repository.
 
@@ -172,15 +210,14 @@ create_pull_request()
 
 The important part is allowing the agent to iterate based on test results.
 
-### Assessment
+#### Assessment
 
 Portfolio value: Very high  
 Difficulty: Very high  
 Fit for an experienced software developer: Excellent
 
----
 
-## 3.3 AI Business Intelligence Agent
+### AI Business Intelligence Agent
 
 The agent answers questions about company data.
 
@@ -229,9 +266,8 @@ This demonstrates:
 - Visualization
 - Structured reasoning
 
----
 
-## 3.4 AI Security Investigation Agent
+### AI Security Investigation Agent
 
 Build an AI SOC analyst.
 
@@ -270,9 +306,8 @@ Investigation
 Incident report
 ```
 
----
 
-## 3.5 AI Recruitment / Candidate Evaluation Agent
+### AI Recruitment / Candidate Evaluation Agent
 
 The agent evaluates a candidate against a job description using:
 
@@ -303,9 +338,8 @@ STRONG HIRE
 
 A useful extension is requiring every score to be supported by evidence.
 
----
 
-## 3.6 AI Contract / Policy Analysis Agent
+### AI Contract / Policy Analysis Agent
 
 The agent compares complex documents.
 
@@ -339,9 +373,8 @@ It can support:
 
 The interesting aspect is cross-document reasoning rather than simple PDF summarization.
 
----
 
-## 3.7 AI Travel Planning Agent
+### AI Travel Planning Agent
 
 The agent can combine:
 
@@ -369,9 +402,9 @@ The agent considers:
 
 It can re-plan when circumstances change.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 4. The strongest project direction
+## The Strongest Project Direction
 
 The discussion then moved toward an important observation:
 
@@ -383,15 +416,14 @@ Therefore, rather than building an "AI that knows things", build an **AI that do
 
 For an experienced software developer, the strongest candidate is:
 
-# Autonomous Software Maintenance / SRE Agent
+### Autonomous Software Maintenance / SRE Agent
 
 This is not merely a coding chatbot.
 
 It is an AI engineer that can investigate and resolve software problems.
 
----
 
-## Example
+### Example
 
 Give it a GitHub repository and an issue:
 
@@ -478,9 +510,9 @@ This is much more genuinely agentic than:
 
 > "Ask an LLM to explain this code."
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 5. A more ambitious version: production simulator
+## A More Ambitious Version: Production Simulator
 
 To make the project more demonstrable, create a small simulated production environment.
 
@@ -521,9 +553,9 @@ Then give the agent issues such as:
 
 The agent has to investigate rather than simply produce a plausible answer.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 6. Multi-agent extension
+## Multi-Agent Extension
 
 Once the single-agent version works, the project can evolve into multiple specialized agents:
 
@@ -552,9 +584,9 @@ This introduces multi-agent orchestration.
 
 However, this should be an advanced stage, not the starting point.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 7. The portfolio management project
+## The Portfolio Management Project
 
 A simpler and more personally relevant starting point is the financial portfolio management project.
 
@@ -575,9 +607,9 @@ The original application concept was a serverless personal financial portfolio/b
 
 A key architectural constraint was that sensitive financial data should not simply become a server-side repository. The application can be designed so that financial data remains client-controlled, with the AI receiving only the minimum information needed for a particular operation.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 8. The Portfolio Query Agent
+## The Portfolio Query Agent
 
 Instead of immediately building an "AI financial advisor", start with a constrained **Portfolio Query Agent**.
 
@@ -609,9 +641,9 @@ Then let the user ask natural-language questions:
 
 The agent determines which capabilities it needs to answer the question.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 9. Example of agentic portfolio reasoning
+## Example of Agentic Portfolio Reasoning
 
 Suppose the user asks:
 
@@ -649,9 +681,9 @@ The agent combines several primitive capabilities.
 
 That is the important part.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 10. A useful architecture for the portfolio agent
+## A Useful Architecture for the Portfolio Agent
 
 A first version could look like:
 
@@ -680,9 +712,9 @@ The implementation can start with a small mock portfolio dataset.
 
 Once the agent works, the mock tools can be replaced with the actual application's data layer.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 11. A useful second phase: financial documents
+## A Useful Second Phase: Financial Documents
 
 Once the basic agent works, introduce document processing.
 
@@ -713,9 +745,9 @@ Structured portfolio data
 
 This is much more interesting than simply asking an LLM to summarize a PDF.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 12. The recommended technology stack
+## The Recommended Technology Stack
 
 A good learning stack for the project is:
 
@@ -733,9 +765,9 @@ The important thing is not to start with every component.
 
 Start small.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 13. Recommended learning progression
+## Recommended Learning Progression
 
 A practical progression is:
 
@@ -763,9 +795,9 @@ Evaluation + observability
 
 This prevents the framework from hiding what is actually happening.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 14. Why the portfolio agent is a good first project
+## Why the Portfolio Agent Is a Good First Project
 
 It is:
 
@@ -782,9 +814,9 @@ It is:
 
 Most importantly, it lets you learn the agent stack without immediately taking on the complexity of an autonomous software engineer.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 15. What should and shouldn't be delegated to the LLM?
+## What Should and Shouldn't Be Delegated to the LLM
 
 A useful principle is:
 
@@ -792,13 +824,13 @@ A useful principle is:
 
 For example:
 
-### Good use of LLM
+### Good Use of LLM
 
 ```text
 "Which information do I need to answer this question?"
 ```
 
-### Good use of normal code
+### Good Use of Normal Code
 
 ```text
 net_worth = assets - liabilities
@@ -822,9 +854,9 @@ LLM explains result
 
 This architecture is both safer and easier to evaluate.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 16. The deeper lesson about agents
+## The Deeper Lesson About Agents
 
 A useful mental model is:
 
@@ -852,9 +884,9 @@ Request human approval when appropriate
 
 That's where frameworks such as LangChain and LangGraph become useful.
 
----
+[↑ Back to Top](#table-of-contents)
 
-# 17. Final project direction
+## Final Project Direction
 
 For a career-oriented learning project, a strong progression would be:
 
@@ -883,7 +915,7 @@ Add:
 - Financial documents
 - More sophisticated queries
 
-### Phase 3 — Stateful agent
+### Phase 3 — Stateful Agent
 
 Add:
 
@@ -893,7 +925,7 @@ Add:
 - Validation
 - Human approval
 
-### Phase 4 — Production engineering
+### Phase 4 — Production Engineering
 
 Add:
 
@@ -913,3 +945,5 @@ This ultimately gives you a project that demonstrates much more than:
 It demonstrates:
 
 > **"I can design and build reliable AI systems around LLMs."**
+
+[↑ Back to Top](#table-of-contents)

@@ -372,7 +372,7 @@ This progression helps reveal what the system is doing instead of hiding it behi
 
 ## Further reading
 
-- [Building AI Agents with LangChain](Building_AI_Agents_with_LangChain_Project_Guide.md) — project ideas and an implementation learning path.
+- [Building AI Agents with LangChain](building-ai-agents-with-langchain-project-guide.md) — project ideas and an implementation learning path.
 - [From Zero to Your First AI Agent in 25 Minutes (No Coding)](https://www.youtube.com/watch?v=EH5jx5qPabU) — source video aimed at newcomers to no-code agent building; the linked segment introduces the core concepts, 00:00–06:50.
 
 [↑ Back to Top](#table-of-contents)
