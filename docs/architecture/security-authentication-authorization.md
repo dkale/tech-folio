@@ -1,19 +1,15 @@
 # API Security, Authentication, and Authorization
 
-This document is a reference for API security, authentication, authorization, identity platforms, security protocols, and related implementation topics.
+This document is a reference for API security, authentication, authorization, identity platforms, security protocols, and related implementation topics. The approximate read time is 1 hour.
 
 ## Table of Contents
 
-- [Estimated Read Time](#estimated-read-time)
 - [Most Critical Interview Sections](#most-critical-interview-sections)
-  - [1. Core Security Concepts](#1-core-security-concepts)
-  - [2. OAuth, OIDC, and PKCE](#2-oauth-oidc-and-pkce)
-  - [3. Tokens and JWT Validation](#3-tokens-and-jwt-validation)
-  - [4. Browser Authentication and Cookie Security](#4-browser-authentication-and-cookie-security)
-  - [5. API and .NET Processing](#5-api-and-net-processing)
-  - [6. Multi-Tenant Architecture](#6-multi-tenant-architecture)
-  - [7. Final Interview Checklist](#7-final-interview-checklist)
 - [Recommended Interview Reading Order](#recommended-interview-reading-order)
+- [Microsoft Entra ID and OIDC](#microsoft-entra-id-and-oidc)
+  - [Typical Multi-Tenant Angular Flow](#typical-multi-tenant-angular-flow)
+  - [What Does a Session Mean?](#what-does-a-session-mean)
+- [Choosing Between Direct SPA and BFF](#choosing-between-direct-spa-and-bff)
 - [API Security Foundations](#api-security-foundations)
 - [HTTPS](#https)
   - [How a Page Loads](#how-a-page-loads)
@@ -73,126 +69,15 @@ This document is a reference for API security, authentication, authorization, id
 - [Implementation Guidelines](#implementation-guidelines)
 - [Security Testing and Operations](#security-testing-and-operations)
 
-## Estimated Read Time
-
-The document contains **11,385 words**.
-
-- At **200 words/minute:** about **57 minutes**
-- At **250 words/minute:** about **46 minutes**
-- With diagrams and technical review: roughly **55–65 minutes**
-
-A focused interview review would take approximately **25–35 minutes**.
-
-[↑ Back to Top](#table-of-contents)
-
 ## Most Critical Interview Sections
 
-### 1. Core Security Concepts
+- **Core concepts:** [Authentication](#authentication) establishes who the caller is; [Authorization](#authorization) determines what the caller can do.
+- **Delegated access and sign-in:** [OAuth 2.0](#oauth-20) enables API access, while [OpenID Connect](#openid-connect) adds sign-in and identity claims.
+- **Browser flows:** [PKCE Authorization Flow](#pkce-authorization-flow) protects Authorization Code flows, and [Bearer Token and Cookie-Based Approaches](#bearer-token-and-cookie-based-approaches) compares common browser security patterns.
+- **Token validation:** [JWT-Based Authentication](#jwt-based-authentication) explains the token format, while [Gateway and .NET Backend Access-Token Processing](#gateway-and-net-backend-access-token-processing) covers validation in an API architecture.
+- **Architecture and operations:** [Multi-Tenant Angular and .NET Microservices](#multi-tenant-angular-and-net-microservices) covers tenant isolation, and [Security Testing and Operations](#security-testing-and-operations) covers verification and ongoing controls.
 
-Start with:
-
-- [API Security Foundations](#api-security-foundations)
-- [Authentication](#authentication)
-- [Authorization](#authorization)
-- [RBAC](#rbac)
-
-These explain the most important distinction:
-
-- **Authentication:** Who is the caller?
-- **Authorization:** What is the caller allowed to do?
-
-Also remember the difference between **401 Unauthorized** and **403 Forbidden**.
-
-### 2. OAuth, OIDC, and PKCE
-
-Read these in this order:
-
-1. [OAuth 2.0](#oauth-20)
-2. [OpenID Connect](#openid-connect)
-3. [PKCE Authorization Flow](#pkce-authorization-flow)
-
-Be ready to explain:
-
-- OAuth provides delegated API access.
-- OIDC provides sign-in and identity claims.
-- An **ID token** is for the client.
-- An **access token** is for the API.
-- PKCE protects browser-based Authorization Code flows.
-- `state` protects redirect correlation.
-- `nonce` binds the ID token to the sign-in request.
-
-### 3. Tokens and JWT Validation
-
-Focus on:
-
-- [Tokens and Token Security](#tokens-and-token-security)
-- [JWT-Based Authentication](#jwt-based-authentication)
-
-Important interview points:
-
-- A JWT is a format, not an authentication protocol.
-- Base64 encoding is not encryption.
-- The API must verify the signature and claims.
-- Validate issuer, audience, expiry, scopes, roles, and other required claims.
-- Angular should not make authorization decisions from decoded JWT payloads.
-
-### 4. Browser Authentication and Cookie Security
-
-Read:
-
-- [Bearer Token and Cookie-Based Approaches](#bearer-token-and-cookie-based-approaches)
-
-Know the trade-offs:
-
-- Direct SPA uses browser-held tokens and requires strong XSS protection.
-- BFF keeps tokens server-side and uses a secure session cookie.
-- `Secure` means HTTPS-only.
-- `HttpOnly` prevents JavaScript from reading the cookie.
-- `SameSite` helps reduce CSRF risk.
-- Cookie-based authentication still requires CSRF protection.
-
-### 5. API and .NET Processing
-
-The highest-value technical section is:
-
-- [API Security Patterns](#api-security-patterns)
-- [Gateway and .NET Backend Access-Token Processing](#gateway-and-net-backend-access-token-processing)
-
-Be ready to explain:
-
-- How the gateway extracts a bearer token.
-- How a JWT is validated using issuer metadata and public keys.
-- Why opaque tokens require introspection.
-- Why downstream services must validate tokens for their own audience.
-- Why gateway validation alone is insufficient.
-- How ASP.NET Core uses `AddJwtBearer`, `UseAuthentication`, and `UseAuthorization`.
-
-### 6. Multi-Tenant Architecture
-
-This is the strongest architecture interview section:
-
-- [Multi-Tenant Angular and .NET Microservices](#multi-tenant-angular-and-net-microservices)
-- [Interview Summary](#interview-summary)
-
-Focus on:
-
-- Separating tenant identification, authentication, authorization, and data isolation.
-- Resolving tenant context from a trusted hostname registry.
-- Never treating a hostname or browser-supplied tenant ID as permission.
-- Validating tenant membership and role.
-- Applying tenant filters to databases, caches, messages, files, and background jobs.
-- Validating tokens at the gateway and in each service.
-
-### 7. Final Interview Checklist
-
-Review:
-
-- [Implementation Guidelines](#implementation-guidelines)
-- [Security Testing and Operations](#security-testing-and-operations)
-
-These sections provide a concise list of implementation checks and test cases.
-
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Recommended Interview Reading Order
 
@@ -209,7 +94,320 @@ These sections provide a concise list of implementation checks and test cases.
 
 For a basic HTTPS understanding, also review [HTTPS](#https).
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
+## Microsoft Entra ID and OIDC
+
+### What Is the Difference Between Microsoft Entra ID and OIDC?
+
+- **Microsoft Entra ID** is a **cloud Identity and Access Management (IAM) service**. It manages users, groups, applications, authentication, and permissions.
+- **OIDC (OpenID Connect)** is an **authentication protocol** built on OAuth 2.0. It defines how an application verifies a user's identity and receives basic profile information.
+
+**In short:** Entra ID is the **identity provider/service**, while OIDC is the **standard protocol** it can use to authenticate users. An application can use Entra ID through OIDC to sign users in.
+
+**Many common enterprise applications use Microsoft Entra ID through OIDC** for user sign-in.
+
+Typical flow:
+
+- The app redirects the user to Entra ID.
+- The user authenticates.
+- Entra ID returns an **ID token** using OIDC.
+- The app verifies the token and establishes the user's session.
+
+This is common for:
+
+- Modern web applications
+- SPAs and mobile apps
+- SaaS applications
+- Internal enterprise portals
+
+For API access, applications often use **OAuth 2.0** alongside OIDC. Older or some enterprise applications may instead use **SAML**, while legacy systems may use other authentication methods.
+
+### Typical Multi-Tenant Angular Flow
+
+This flow uses a shared Angular application, tenant subdomains, Microsoft Entra ID, an API gateway, backend APIs, and Azure Service Bus.
+
+**Main components**
+
+- **Browser and Angular:** Runs the frontend and receives the sign-in tokens.
+- **DNS and web server:** Routes the tenant domain to the shared web host.
+- **Tenant domain registry:** Maps a verified tenant domain to an application tenant ID and public frontend configuration.
+- **Microsoft Entra ID:** Authenticates the user and issues the ID token and access token.
+- **API gateway:** Resolves the tenant, validates the access token, and routes API requests.
+- **Backend API and downstream services:** Apply authorization and tenant isolation.
+- **Azure Service Bus:** Carries asynchronous messages between services.
+
+**Typical flow**
+
+```text
+1. Browser -> DNS: Open https://acme.example.com
+2. DNS -> Web server: Resolve acme.example.com to the shared web host
+3. Web server -> Tenant registry: Resolve the hostname
+4. Tenant registry -> Web server: Return tenant ID, branding, theme, assets,
+   Entra authority, public client ID, and redirect URI
+5. Web server -> Browser: Serve the shared Angular application
+6. Browser -> Angular: Bootstrap the app and load tenant-specific configuration
+7. Angular -> Entra ID: Redirect to sign-in using Authorization Code + PKCE
+8. User -> Entra ID: Authenticate
+9. Entra ID -> Angular: Return authorization code
+10. Angular -> Entra ID: Exchange the code with PKCE verifier
+11. Entra ID -> Angular: Return ID token and access token
+12. Angular -> API gateway: Call the API with the access token in Authorization: Bearer
+13. API gateway -> Tenant registry: Resolve the hostname to the canonical tenant ID
+14. API gateway -> API gateway: Validate token, audience, issuer, expiry, scope,
+    tenant membership, and permissions
+15. API gateway -> Backend API: Forward request with trusted tenant context
+16. Backend API -> Backend API: Validate authorization and tenant boundary again
+17. Backend API -> Browser: Return tenant-specific data
+```
+
+**Sequence diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant Browser
+    participant DNS
+    participant WebServer as Web server
+    participant Registry as Tenant registry
+    participant Angular
+    participant Entra as Microsoft Entra ID
+    participant Gateway as API gateway
+    participant API as Backend API
+
+    User->>Browser: Open https://acme.example.com
+    Browser->>DNS: Resolve tenant domain
+    DNS-->>Browser: Return shared web host
+    Browser->>WebServer: Request application
+    WebServer->>Registry: Resolve hostname
+    Registry-->>WebServer: Return tenant ID and public configuration
+    WebServer-->>Browser: Serve shared Angular app and tenant configuration
+    Browser->>Angular: Bootstrap app and apply tenant theme
+    Angular->>Entra: Redirect for Authorization Code + PKCE sign-in
+    User->>Entra: Authenticate
+    Entra-->>Angular: Return authorization code
+    Angular->>Entra: Exchange code with PKCE verifier
+    Entra-->>Angular: Return ID token and access token
+    Angular->>Gateway: Call API with bearer access token
+    Gateway->>Registry: Resolve hostname to canonical tenant ID
+    Registry-->>Gateway: Return tenant mapping
+    Gateway->>Gateway: Validate token and required scope
+    Gateway->>API: Forward request with trusted tenant context
+    API->>API: Validate authorization and tenant boundary
+    API-->>Browser: Return tenant-specific data
+```
+
+The **ID token** identifies the signed-in user to Angular. The **access token** authorizes Angular to call the API. Angular should not use the ID token to call APIs.
+
+The tenant registry controls the tenant-specific frontend configuration, but it does not prove that the user is authorized. The backend still validates the access token, tenant membership, and permissions.
+
+**Service-to-service authorization example**
+
+For a synchronous HTTP call:
+
+```text
+Backend API A -> Entra ID: Request an app-only access token for Backend API B
+Entra ID -> Backend API A: Return a token for API B's audience
+Backend API A -> Backend API B: HTTP request with Authorization: Bearer <token>
+Backend API B -> Backend API B: Validate audience, issuer, expiry, and app role/scope
+Backend API B -> Backend API A: Return the response
+```
+
+**Sequence diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant APIA as Backend API A
+    participant Entra as Microsoft Entra ID
+    participant APIB as Backend API B
+
+    APIA->>Entra: Request app-only token for API B
+    Entra-->>APIA: Return token for API B audience
+    APIA->>APIB: HTTP request with bearer token
+    APIB->>APIB: Validate audience, issuer, expiry, and app role/scope
+    APIB-->>APIA: Return response
+```
+
+This uses a workload identity or managed identity and the OAuth 2.0 client credentials flow. API B should validate the token and authorize the calling application, not trust a client-supplied identity.
+
+An **app-only token** is an OAuth access token issued to an application—not to a human user.
+
+In the service-to-service example:
+
+- **Backend API A** authenticates using its managed identity or workload identity.
+- Microsoft Entra ID issues an access token for **Backend API B’s audience**.
+- API A sends this token in the HTTP `Authorization: Bearer` header.
+- API B validates the token and checks the application permission or app role.
+
+Because no user is involved, the token contains application identity and application permissions, not user claims. This is the **OAuth 2.0 client credentials flow**.
+
+> App-only token = “Which application is calling?”  
+> Delegated token = “Which user is calling, on whose behalf?”
+
+For asynchronous communication through Azure Service Bus:
+
+```text
+Backend API A -> Entra ID: Request a Service Bus token using its managed identity
+Entra ID -> Backend API A: Return a Service Bus authorization token
+Backend API A -> Azure Service Bus: Send a tenant-scoped message
+Azure Service Bus -> Backend API B: Deliver the message
+Backend API B -> Entra ID: Request a Service Bus token using its managed identity
+Entra ID -> Backend API B: Return a Service Bus authorization token
+Backend API B -> Azure Service Bus: Receive the message
+Backend API B -> Backend API B: Validate producer, message schema, tenant, and authorization
+```
+
+**Sequence diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant APIA as Backend API A
+    participant Entra as Microsoft Entra ID
+    participant ServiceBus as Azure Service Bus
+    participant APIB as Backend API B
+
+    APIA->>Entra: Request Service Bus token using managed identity
+    Entra-->>APIA: Return Service Bus authorization token
+    APIA->>ServiceBus: Send tenant-scoped message
+    ServiceBus-->>APIB: Deliver message
+    APIB->>Entra: Request Service Bus token using managed identity
+    Entra-->>APIB: Return Service Bus authorization token
+    APIB->>ServiceBus: Receive message
+    APIB->>APIB: Validate message schema, tenant, and authorization
+```
+
+Azure Service Bus uses Entra ID and Azure RBAC to authorize the sending and receiving identities. The message should include trusted tenant context and any required caller context, while the consumer still validates the message contract and tenant boundary.
+
+### What Does a Session Mean?
+
+A **session** is simply the period during which an application considers a user signed in.
+
+The phrase is a little ambiguous because it can mean either:
+
+1. **A browser-side login state**
+2. **A server-side session**
+
+The selected sentence is general and does not specify which one.
+
+#### Direct Angular + ASP.NET Core flow
+
+In the recommended Angular flow described in this document, the flow is:
+
+```text
+Angular
+  ├── receives ID token
+  ├── receives access token
+  └── sends access token to ASP.NET Core API
+```
+
+Here:
+
+- **Angular holds the tokens** in an MSAL/OIDC cache or memory.
+- The **ID token** tells Angular who the user is.
+- The **access token** proves that Angular may call the API.
+- Angular sends the access token in the request:
+
+```http
+Authorization: Bearer <access-token>
+```
+
+The ASP.NET Core API:
+
+- Validates the access token for every request.
+- Builds an in-memory `ClaimsPrincipal`.
+- Does **not normally store a server-side session** for the user.
+
+So, in this design, the client has a login/session state, but the API is mostly stateless. The access token is the credential that accompanies each request.
+
+#### What does “session” mean here?
+
+For a direct Angular application, “session” may mean:
+
+> Angular remembers that the user has signed in and retains the tokens needed to call the API.
+
+It does **not necessarily** mean a server-side session.
+
+Angular may keep the tokens in:
+
+- In-memory storage
+- An authentication-library cache
+- Browser storage, depending on the configuration
+
+The browser does not need a separate session ID in this design. The access token itself acts as the credential.
+
+#### Server-side session with a BFF
+
+A different design is the Backend-for-Frontend, or **BFF**, described in this document.
+
+In this design:
+
+```text
+Angular
+  └── browser holds a session cookie
+          │
+          ▼
+        BFF server
+          ├── stores the session
+          ├── stores access and refresh tokens
+          └── calls downstream APIs
+```
+
+The browser receives a cookie containing a **session ID**:
+
+```text
+Session cookie: random-session-id
+```
+
+The BFF server stores something like:
+
+```text
+random-session-id
+  ├── User: Alice
+  ├── Access token
+  └── Refresh token
+```
+
+When Angular sends a request, the browser automatically sends the session cookie. The BFF looks up the session ID in its server-side store and retrieves the user and tokens.
+
+This is a true server-side session.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
+## Choosing Between Direct SPA and BFF
+
+| Criterion | Direct Angular SPA | BFF + server-side session |
+|---|---|---|
+| Security requirement | Standard browser security is acceptable | Strong protection from browser token theft is required |
+| Token exposure | Angular/browser holds access and refresh tokens | Browser holds only a session cookie |
+| Complexity | Lower; Angular calls APIs directly | Higher; requires a dedicated backend and session storage |
+| Request protection | Bearer tokens; strong XSS defenses are important | Cookie-based; CSRF protection is required |
+| Session control | Provider-driven token expiry and revocation | Server can centrally revoke or invalidate sessions |
+
+Choose a **direct Angular SPA** for simpler applications where browser-held tokens are acceptable, such as a project-management dashboard, reporting portal, or customer-facing SaaS application calling its own API.
+
+Choose a **BFF + server-side session** when OAuth tokens must not be exposed to browser JavaScript or when centralized session control is important, such as in banking, healthcare, or high-security administrative applications.
+
+In short: choose the direct SPA for simplicity; choose the BFF when stronger token protection and centralized session control justify the added complexity.
+
+## Simple Comparison
+
+| Design | What the browser holds | Where login state is maintained |
+|---|---|---|
+| Direct Angular SPA | Access/ID tokens, or a token cache | Mainly in Angular/browser |
+| BFF + secure cookie | A session cookie containing a session ID | On the BFF server |
+| Traditional server-rendered app | A session cookie | On the server |
+
+So the selected sentence can be interpreted in two ways:
+
+- **Direct SPA:** “The app verifies the token and remembers the signed-in state.”
+- **Server-side session:** “The app verifies the token and creates a server-side session.”
+
+The article’s Angular example uses the first approach, while the BFF section describes the second.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## API Security Foundations
 
@@ -225,7 +423,7 @@ Treat requests and values controlled by a client—including query parameters, r
 
 Use layered controls rather than relying on a single gateway or security check. A gateway can help validate requests, route traffic, and enforce shared limits, but services should still apply the authorization and data-access rules that protect their own resources. An unauthenticated or invalidly authenticated request is commonly rejected with **401 Unauthorized**; an authenticated caller that lacks permission is commonly rejected with **403 Forbidden**.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## HTTPS
 
@@ -320,7 +518,7 @@ The server should store a password hash, not the original password. When login s
 
 HTTPS protects the credentials while they travel. The application is still responsible for checking the password, creating a secure session, and deciding which pages or actions the logged-in user may access.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Authentication
 
@@ -338,11 +536,11 @@ In a typical sign-in flow, the caller presents proof to an authentication servic
 
 The receiving application or API must validate the session or token before trusting the identity it represents. A successful authentication alone does not grant access: authorization policies must still check the caller's permissions for the requested action and resource.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Microsoft Identity Platform
 
-The **Microsoft identity platform** provides identity and access management for applications and APIs. It supports sign-in for users and workloads, delegated access to APIs, and single sign-on through standards such as OAuth 2.0 and OpenID Connect (OIDC). It is a platform and set of services and libraries, not a single protocol.
+The **Microsoft identity platform** provides Identity and Access Management (IAM) for applications and APIs. It supports sign-in for users and workloads, delegated access to APIs, and single sign-on through standards such as OAuth 2.0 and OpenID Connect (OIDC). It is a platform and set of services and libraries, not a single protocol.
 
 The main parts of an application integration are:
 
@@ -353,11 +551,11 @@ The main parts of an application integration are:
 
 An application requests only the permissions it needs. The identity provider authenticates the user or workload and issues tokens for the intended client or API; the API remains responsible for validating its access tokens and authorizing each operation.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Microsoft Entra ID
 
-**Microsoft Entra ID** is Microsoft's cloud identity and access management service. Workforce identities and customer/external identities have different directory and onboarding needs; the following comparison explains how External ID fits alongside the workforce directory.
+**Microsoft Entra ID** is Microsoft's cloud Identity and Access Management (IAM) service. Workforce identities and customer/external identities have different directory and onboarding needs; the following comparison explains how External ID fits alongside the workforce directory.
 
 ### Microsoft Entra External ID and Workforce Entra ID
 
@@ -377,7 +575,7 @@ The key distinction is the intended users and the directory in which their accou
 
 Microsoft Entra ID is primarily designed for employees and access to internal company resources. IT teams typically manage employee accounts, devices, and access policies. For customer-facing applications, a separate external tenant keeps customer accounts isolated from the employee directory and supports a branded, self-service experience. In workforce B2B collaboration, external guests instead participate through the workforce tenant.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## MSAL
 
@@ -385,7 +583,7 @@ Microsoft Entra ID is primarily designed for employees and access to internal co
 
 MSAL is available for different application types, including browser applications and .NET clients. **MSAL Angular** integrates MSAL Browser with Angular applications. The client library helps manage sign-in redirects and token caching; it does not replace API-side token validation or authorization. Browser storage choices have different persistence and exposure trade-offs, and browser code cannot safely protect a client secret.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Microsoft Identity Architecture
 
@@ -398,7 +596,7 @@ An identity integration separates the client that requests access, the identity 
 
 The provider's signing private key must remain protected by the provider. APIs use the corresponding published public keys to validate signatures; they should also validate relevant claims such as issuer, audience, and expiry. A successful sign-in at the identity provider does not by itself authorize an API operation.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Authorization
 
@@ -413,7 +611,7 @@ Common inputs to authorization decisions include:
 
 Use explicit policies and deny access when a required permission cannot be established. Check authorization at the API or service that owns the resource, not only in the user interface or at an upstream gateway. Validating that a token is genuine is necessary, but it does not replace checking whether its principal may perform the requested action.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## RBAC
 
@@ -421,7 +619,7 @@ Use explicit policies and deny access when a required permission cannot be estab
 
 Keep roles aligned with job responsibilities and grant only the permissions needed. Avoid treating a role name supplied in a request as trustworthy; roles must come from a validated identity or authorization source. RBAC may not express every record-specific rule, so combine it with resource-level checks—for example, a `Member` role may permit editing only records belonging to that member's tenant. More dynamic policies can also evaluate attributes such as resource ownership or risk context.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Multi-Tenant Security
 
@@ -439,7 +637,7 @@ Applications commonly identify tenants through either a subdomain under a domain
 
 For custom domains, verify ownership before activation, configure and renew HTTPS certificates, and remove or disable mappings when a domain is no longer authorized. Validate incoming hostnames against the registry rather than trusting arbitrary `Host` or forwarding headers. Keep tenant selection separate from authorization: access to a tenant's hostname must not grant access to that tenant's data.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## OAuth 2.0
 
@@ -449,7 +647,7 @@ In delegated access, a user can authorize a client to request specified permissi
 
 For browser-based applications, use the Authorization Code flow with PKCE. The API should accept only tokens intended for it, validate them, and enforce its own authorization policy. OAuth access tokens provide API access; use OIDC when the client also needs a standardized sign-in identity layer.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## OpenID Connect
 
@@ -457,7 +655,7 @@ For browser-based applications, use the Authorization Code flow with PKCE. The A
 
 The ID token is intended for the client application to validate and use as sign-in information. It is not a substitute for an API access token. The API should validate an access token whose audience identifies that API, while the client validates the ID token's signature and relevant claims, including issuer, audience, expiry, and nonce when used.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Single Sign-On
 
@@ -539,7 +737,7 @@ Employee signs in to Entra ID
 
 The employee authenticates once, while the identity provider supplies signed identity information to each application.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### SSO in Angular Frontend Applications with a .NET Core Backend
 
@@ -770,7 +968,7 @@ This is generally safer for sensitive applications but requires more backend cod
 - Protect against CSRF when using cookie authentication.
 - Configure authorization using scopes and application permissions, not only user identity.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## PKCE Authorization Flow
 
@@ -785,7 +983,7 @@ The flow is:
 
 PKCE helps prevent an intercepted authorization code from being redeemed without the verifier. It does not replace HTTPS, exact redirect-URI validation, state checks, or token validation.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Tokens and Token Security
 
@@ -797,7 +995,7 @@ Tokens carry information or authority between an identity provider, client, and 
 
 Treat tokens as credentials: use HTTPS, request only necessary permissions, keep token lifetimes and storage appropriate to the application, and never put tokens in URLs or logs. Store them only in approved, access-controlled locations; rotate or revoke them when supported and respond to account or credential changes. APIs must validate tokens rather than merely decode them, and must reject tokens that are expired, incorrectly issued, intended for another audience, or missing required permissions.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## JWT-Based Authentication
 
@@ -899,7 +1097,7 @@ Angular should generally let an authentication library such as MSAL manage token
 
 > Angular may use decoded JWT claims to decide what to display. The API must verify the signature and make the authorization decision.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Bearer Token and Cookie-Based Approaches
 
@@ -924,7 +1122,7 @@ A BFF adds a server hop and requires server-side session and token storage. Beca
   - **`Lax`:** The cookie is sent on top-level navigations using safe HTTP methods, but generally withheld on cross-site subrequests such as form `POST`s and background `fetch` or `XMLHttpRequest` calls. This is a common default for session cookies.
   - **`None`:** The cookie is sent with cross-site requests. Modern browsers require `Secure` when `SameSite=None`; use this only when cross-site requests or embedding are needed and explicit CSRF defenses are in place.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Session Storage
 
@@ -963,7 +1161,7 @@ Unlike `localStorage`, data in `sessionStorage` is cleared automatically when th
 | **Sent with HTTP requests** | No | No | Yes (unless restricted/not applicable) |
 | **Typical capacity** | ~5 MB per origin | ~5–10 MB per origin | ~4 KB per cookie |
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Security Protocols and Standards
 
@@ -980,7 +1178,7 @@ These technologies serve related but different purposes:
 
 Choose a supported protocol and flow for the client type, and use maintained identity libraries rather than implementing protocol cryptography or token parsing yourself. A token format does not determine the token's purpose: validate each token according to its issuer, audience, and intended use.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## API Security Patterns
 
@@ -1016,11 +1214,40 @@ The gateway can cache the provider's public signing keys and metadata, but it do
 
 In ASP.NET Core, JWT bearer authentication is typically configured with `AddAuthentication(...).AddJwtBearer(...)`. The bearer handler reads the token from the `Authorization` header, verifies it using trusted issuer metadata and public keys, and creates a `ClaimsPrincipal` for the request. `UseAuthentication()` performs this authentication step, while `UseAuthorization()` evaluates endpoint policies and required scopes or roles. The authenticated claims are available through `HttpContext.User`; authentication establishes the caller's identity, but authorization still decides whether that caller may perform the requested operation.
 
+A **ClaimsPrincipal** represents the authenticated caller in .NET.
+
+It contains one or more **ClaimsIdentity** objects, and each identity contains **claims**—key/value facts about the caller.
+
+Example claims:
+
+```text
+sub: user-123
+tenant_id: tenant-456
+name: Alice
+roles: Admin
+scope: api.read
+```
+
+When an API validates an access token, .NET creates a `ClaimsPrincipal` from the token’s claims. The API then uses it for authorization:
+
+```csharp
+if (User.IsInRole("Admin"))
+{
+    // Allow administrator action
+}
+```
+
+In short:
+
+> `ClaimsPrincipal` is the .NET representation of “who is calling” and the claims that describe that caller.
+
+It is not the token itself. It is the validated identity and claims created after the token has been verified.
+
 The .NET backend normally does **not** store the access token as a server-side session. It validates the token for each request, builds the request's in-memory principal, and uses that principal to authorize the operation. The backend generally caches only provider metadata and signing keys, not the user's access token.
 
 This is different from a **Backend-for-Frontend (BFF)** design. A BFF can keep OAuth tokens on the server and give the browser a secure, `HttpOnly`, `Secure` session cookie. In a direct SPA flow, the browser instead keeps the access token in its configured MSAL cache and sends it with each API request. A BFF requires CSRF protection, while a direct SPA flow requires strong XSS defenses because browser code can access its token cache.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Microservice Authentication and Authorization
 
@@ -1028,7 +1255,7 @@ Microservices should authenticate both the end user (when the operation is user-
 
 Use workload identities, managed identities, certificates, or mutual TLS for service-to-service authentication instead of shared, hard-coded credentials. When a downstream API has a different audience, obtain an appropriate delegated token (for example, through an on-behalf-of flow) or use a workload identity with explicitly granted permissions; do not forward a token to a service for which it was not issued. Each service should apply least-privilege policy and enforce tenant and resource boundaries for its own data.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Asynchronous Microservice Security
 
@@ -1187,7 +1414,7 @@ If the Service Fabric application supports application-managed identities, assig
 9. Treat domain events as facts and use the consumer's own identity for event reactions.
 10. Do not rely on Service Fabric cluster certificates for application authentication.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Multi-Tenant Angular and .NET Microservices
 
@@ -1394,7 +1621,7 @@ Use HTTPS, least-privilege permissions, secure secret storage (such as Azure Key
 
 > “I would map each verified tenant domain to an internal tenant ID, but I would not treat the domain as proof of identity or permission. I would use OIDC with Authorization Code and PKCE for Angular sign-in, validate access tokens at the gateway and in each .NET service, and check tenant membership plus role- and resource-level permissions. Every data operation and background process would be tenant-scoped. I would also secure service-to-service calls, store secrets safely, use HTTPS, and monitor for suspicious activity. The key principle is that tenant context and permissions must come from trusted, validated sources—not values the browser can freely choose.”
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Web Security Threats
 
@@ -1408,7 +1635,7 @@ Browser-based authentication must account for threats that can misuse a user's b
 
 **Cross-site scripting (XSS)** occurs when untrusted input is rendered or otherwise handled in a way that lets it execute as JavaScript in a user's browser. In a direct SPA token model, malicious script may steal tokens accessible to the page and replay them. An `HttpOnly` session cookie keeps its value out of JavaScript, but does not prevent injected script from making authenticated requests. BFF architecture therefore reduces token theft exposure but does not replace XSS prevention.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Implementation Guidelines
 
@@ -1423,7 +1650,7 @@ Use these checks when designing or reviewing an authentication and authorization
 7. Use HTTPS, secure session and cookie settings, protect secrets, and avoid exposing credentials or tokens in logs, URLs, or error messages.
 8. Use consistent 401 and 403 responses, while avoiding error details that disclose sensitive account or resource information.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Security Testing and Operations
 
@@ -1437,4 +1664,4 @@ Test the security boundaries as behavior, not just the successful sign-in path. 
 
 In operation, monitor authentication failures, denied access, unusual request volume, and suspicious cross-tenant access patterns. Keep identity libraries and dependencies updated, rotate and protect credentials, and maintain an incident response path for compromised accounts or tokens. Log enough context to investigate while excluding passwords, raw tokens, and unnecessary personal data.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
