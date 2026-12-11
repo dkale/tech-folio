@@ -79,7 +79,12 @@ You should also make it clear that you remain hands-on. You estimated that five 
 
 **Exact concise answer to give:**
 
+```text
 "My role has been a combination of hands-on development and technical leadership. At AgData, I worked as a Senior Specialist Software Engineer in the Data Platform team. Apart from implementing features, I was involved in requirement analysis, translating business requirements into technical designs, preparing low-level design diagrams, breaking stories into development tasks, mentoring developers, and performing code reviews. I remained hands-on while also helping the team maintain technical consistency and delivery quality."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 2. Do you have experience designing systems?
 
@@ -106,7 +111,12 @@ Be prepared to explain the actual retry, monitoring, and failure-handling mechan
 
 **Exact concise answer to give:**
 
+```text
 "Yes. Although the overall microservices platform at AgData was already established, I independently owned the end-to-end design and implementation of specific solutions. One example was a cloud-native data integration solution using Azure Container App Jobs and Azure Function Apps. I was involved in understanding the requirements, defining the processing workflow, selecting the Azure services, designing the components, and implementing the solution."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 3. Have you worked with multi-tenant applications?
 
@@ -129,7 +139,12 @@ For example, every request should establish a trusted tenant context. That conte
 
 **Exact concise answer to give:**
 
+```text
 "Yes. At AgData, our Data Hub Portal was a multi-tenant platform serving agricultural manufacturers. We processed data on behalf of different customers. From an architectural perspective, I understand that multi-tenancy requires tenant isolation across data access, authorization, configuration, and operational concerns, not just identifying the tenant at the UI level."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 4. Design a multi-tenant React application supporting 1,000+ subdomains and custom domains, using a single Microsoft Entra ID.
 
@@ -232,7 +247,12 @@ You have real multi-tenant experience at AgData, and you have worked with an Ang
 
 **Exact concise answer to give:**
 
+```text
 "I would start by resolving the tenant from the incoming hostname through a trusted tenant-domain registry. For authentication, I would use Microsoft Entra External ID with MSAL and the Authorization Code flow with PKCE. The React application would obtain an access token for the backend API, and I would place an API gateway or BFF between the frontend and the microservices. The gateway and services would validate tokens and enforce tenant-specific authorization. I would also ensure that tenant context is propagated securely and enforced at the data-access layer. At AgData, I worked with a multi-tenant portal and the surrounding backend architecture, although I haven't personally implemented the MSAL integration."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 5. What questions would you ask before designing the authentication architecture?
 
@@ -257,7 +277,12 @@ This demonstrates that you think about security, usability, scalability, and ope
 
 **Exact concise answer to give:**
 
+```text
 "Before designing the flow, I would clarify the user types, tenant-user relationships, authorization model, identity-provider configuration, custom-domain requirements, API permission boundaries, and whether backend services need delegated or application-level access. I would also clarify MFA, session lifetime, and tenant-isolation requirements. These decisions influence the authentication flow and the token-management strategy."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 6. Would you expose a static API key in the frontend? How would services communicate?
 
@@ -279,7 +304,12 @@ API keys can still be useful for identifying or restricting clients in some scen
 
 **Exact concise answer to give:**
 
+```text
 "No, I would never expose a static API key in the browser. At AgData, the frontend communicated with our portal backend, which acted as the gateway to the microservices. The backend held the required service credentials. In a new Azure architecture, I would prefer managed identities or OAuth-based service authentication for backend-to-backend communication, with secrets stored securely in Key Vault where required."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 7. Cookies or bearer tokens: how does the frontend communicate with backend APIs?
 
@@ -313,7 +343,12 @@ Your Data Hub Portal used JWT-based authentication. Explain the flow you actuall
 
 **Exact concise answer to give:**
 
+```text
 "In our Data Hub Portal, we used JWT-based authentication. The Angular application communicated with the portal backend, which validated the incoming request and then called the appropriate microservice. In a new application, I would choose between bearer tokens and a BFF-based secure cookie session based on the security requirements. For a browser SPA, I would pay particular attention to XSS, token storage, CSRF, and session management."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 8. Have you integrated Microsoft Entra ID or worked with MSAL?
 
@@ -339,7 +374,12 @@ Remember the distinction:
 
 **Exact concise answer to give:**
 
+```text
 "I understand the Microsoft identity architecture and how MSAL fits into an OAuth 2.0 and OpenID Connect-based authentication flow. I haven't had the opportunity to implement an MSAL integration hands-on in my previous project. However, I understand the application registration, PKCE-based authorization flow, access-token acquisition, API validation, and authorization aspects, and I would be comfortable implementing it."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 9. Which areas are you comfortable with: frontend, backend, database, or infrastructure?
 
@@ -361,7 +401,12 @@ You also had a dedicated DevOps team, so be transparent that you were not the pr
 
 **Exact concise answer to give:**
 
+```text
 "My strongest areas are backend development using .NET, frontend development using Angular and React, and application-level architecture. I've also worked extensively with RavenDB, including document modelling and indexing. On Azure, I've worked with Container App Jobs, Function Apps, Key Vault, Blob Storage, and Storage Queues. I have contributed to infrastructure provisioning using Bicep, although the primary infrastructure ownership was with our DevOps team."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 10. How do you design REST APIs, and what tools do you use?
 
@@ -399,7 +444,12 @@ This is a good example of reducing manual client-server contract duplication.
 
 **Exact concise answer to give:**
 
+```text
 "I generally design APIs around business resources and use consistent REST conventions, HTTP methods, status codes, validation, pagination, and clear request and response contracts. At AgData, our microservices exposed REST APIs and generated NuGet client packages, which were consumed by the portal backend. We used NSwag to generate Angular client services from the API definitions, which helped maintain consistency between the backend and frontend contracts."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 11. How do you handle two users updating the same resource simultaneously?
 
@@ -427,7 +477,12 @@ A strong architectural answer also mentions that the comparison and update must 
 
 **Exact concise answer to give:**
 
+```text
 "I would generally use optimistic concurrency for this scenario. Each resource carries a version or concurrency token. When the client submits an update, the backend checks that the submitted version matches the current version. Only one concurrent update succeeds; subsequent updates using the stale version are rejected. We used this approach at AgData to prevent one user's changes from silently overwriting another user's changes."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 12. How would you return a concurrency failure? Exception or HTTP status code?
 
@@ -455,7 +510,12 @@ An exception may be used internally to propagate the conflict through the applic
 
 **Exact concise answer to give:**
 
+```text
 "I would not return HTTP 500 because a concurrency conflict is an expected business-level conflict, not a server failure. I would return 409 Conflict when using an application-level version check, or 412 Precondition Failed when using an HTTP conditional request such as If-Match with ETags. The frontend can then reload the latest resource and let the user reconcile their changes."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 13. Where would you maintain the version number: request payload or HTTP headers?
 
@@ -481,11 +541,13 @@ At AgData, you used a version number associated with the resource and sent it al
 
 **Exact concise answer to give:**
 
+```text
 "We maintained the version with the resource and sent it back during updates. Another approach I would consider for a REST API is using ETags and the If-Match header. Both approaches allow the backend to verify that the client is updating the latest version, with ETags providing a more HTTP-native mechanism."
+```
 
 ---
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Part 2 – C#, Clean Architecture and Testing
 
@@ -523,7 +585,12 @@ However, do not introduce interfaces mechanically for every class. An interface 
 
 **Exact concise answer to give:**
 
+```text
 "An interface defines a contract and separates what a component does from how it does it. It helps achieve abstraction, loose coupling, polymorphism, and dependency inversion. In our .NET projects, we used interfaces for repositories and services so that application logic depended on abstractions rather than concrete implementations."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 15. Give an example of how you used interfaces in your projects.
 
@@ -544,7 +611,12 @@ You can also mention dependency injection in your .NET services, where interface
 
 **Exact concise answer to give:**
 
+```text
 "One example was an adapter-based implementation where we had to fetch data from multiple sources. We defined a common interface and implemented it for each source. Based on configuration, the appropriate implementation was instantiated and passed to the common data-fetching engine. This allowed the engine to work against the abstraction without being tightly coupled to individual data sources."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 16. Do you use interfaces for repositories, or do you use concrete classes?
 
@@ -567,7 +639,12 @@ Be aware that not every application needs a repository abstraction. If the abstr
 
 **Exact concise answer to give:**
 
+```text
 "We generally used interfaces for repositories and services. The application layer depended on repository abstractions, while the infrastructure layer provided the concrete implementations. Dependency injection connected the two at runtime. This helped keep business logic independent of the persistence technology."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 17. How do you write unit tests? What do you test for?
 
@@ -599,7 +676,12 @@ A useful distinction: unit tests verify behaviour, integration tests verify that
 
 **Exact concise answer to give:**
 
+```text
 "I write unit tests around the expected behaviour and acceptance criteria. I cover positive scenarios, negative scenarios, boundary conditions, and different input combinations. I generally follow Arrange–Act–Assert and isolate external dependencies using mocks or fakes where appropriate. Apart from functional tests, we also used architectural tests to ensure that important dependency rules were not violated."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 18. What is an example of an architectural test?
 
@@ -634,7 +716,12 @@ Do not confuse this with mocking. Mocking replaces dependencies during behaviour
 
 **Exact concise answer to give:**
 
+```text
 "One example is enforcing Clean Architecture dependency rules. We can write an architectural test to ensure that the Domain assembly does not reference the Infrastructure assembly. Libraries such as NetArchTest or ArchUnitNET can validate these rules automatically in the test pipeline, preventing architectural boundaries from being broken unintentionally."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 19. In Clean Architecture, where should abstractions or interfaces be defined?
 
@@ -676,7 +763,12 @@ One nuance: interfaces representing domain capabilities or domain services may b
 
 **Exact concise answer to give:**
 
+```text
 "I follow the Dependency Inversion Principle. The abstraction should generally be owned by the inner layer that needs the capability. For example, if an application use case needs product persistence, I would define IProductRepository in the Application layer and implement it in Infrastructure using RavenDB or SQL Server. The dependency-injection container wires the implementation at runtime."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 20. Should application or domain services depend on infrastructure models?
 
@@ -711,7 +803,12 @@ This separation prevents database-specific concerns from leaking into the busine
 
 **Exact concise answer to give:**
 
+```text
 "No. Application and domain logic should not depend directly on infrastructure persistence models. The infrastructure layer should translate database-specific documents or entities into the models expected by the application or domain. The API layer should then expose its own response contracts. This keeps persistence, business logic, and presentation concerns independently changeable."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 21. How do infrastructure models get translated into service models and API responses?
 
@@ -756,7 +853,12 @@ AutoMapper or explicit mapping functions can help with this translation, dependi
 
 **Exact concise answer to give:**
 
+```text
 "We should not assume that the persistence model, application model, and API response model must be identical. In our CQRS-based platform, we used separate read models in RavenDB. Depending on the use case, we mapped the required data into the appropriate response model rather than exposing the entire stored document. This keeps the API contract independent of the database schema."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 22. What is the difference between mocking and architectural testing?
 
@@ -776,11 +878,13 @@ These tests solve different problems and are complementary.
 
 **Exact concise answer to give:**
 
+```text
 "Mocking is a unit-testing technique used to isolate a component from its dependencies. Architectural testing validates the structural rules of the solution, such as ensuring that Domain does not reference Infrastructure. One validates behaviour; the other validates architecture."
+```
 
 ---
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Part 3 – Azure, Data Engineering and Distributed Systems
 
@@ -814,7 +918,12 @@ An architect should also understand how services fit together, including identit
 
 **Exact concise answer to give:**
 
+```text
 "I've worked with Azure Container App Jobs, Azure Function Apps, Key Vault, Blob Storage, and Storage Queues. I also had some exposure to Bicep for infrastructure provisioning. My work has primarily been at the application and solution-design level, with our dedicated DevOps team owning most of the infrastructure setup."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 24. Have you worked with Azure Function Apps? What did you use them for?
 
@@ -845,7 +954,12 @@ A useful architectural consideration is whether a workload is truly event-driven
 
 **Exact concise answer to give:**
 
+```text
 "Yes. In one of our cloud-native integration solutions, we used Azure Function Apps to periodically retrieve updated retailer location information from an internal source-of-truth system. The data was then used to create or enrich the mastered location records in our golden database. Functions were suitable because this was a focused, scheduled integration workload rather than a continuously running application."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 25. Have you worked with ETL pipelines?
 
@@ -875,7 +989,12 @@ An architect should additionally think about:
 
 **Exact concise answer to give:**
 
+```text
 "Yes. Our Data Platform at AgData was essentially an ETL and master-data-processing platform. We extracted sales and inventory data from source files, cleansed and mastered the information, generated golden identities for products, addresses, and locations, and enriched transactional data with those identities before sending it downstream."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 26. How do you solve the dual-write problem when updating a database and publishing an event?
 
@@ -930,7 +1049,12 @@ Don't claim it guarantees atomicity unless the database update and event record 
 
 **Exact concise answer to give:**
 
+```text
 "The dual-write problem occurs because the database update and message publication are two independent transactions. I would generally use the Transactional Outbox Pattern. The service updates the business data and inserts an event into an outbox within the same database transaction. A background publisher then sends the event to Service Bus with retries. Since delivery can happen more than once, consumers should be idempotent. At AgData, we had a post-processing pipeline that published events after successful command processing; for stronger atomicity, I would use an outbox."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 27. What is the difference between an entity and an aggregate in DDD?
 
@@ -976,7 +1100,12 @@ For example, if a Party must always have a valid primary identifier, the Party a
 
 **Exact concise answer to give:**
 
+```text
 "An entity is an object with a distinct identity that remains consistent even when its attributes change. An aggregate is a consistency boundary containing one or more related entities and value objects, with an aggregate root controlling access to them. For example, Party could be an aggregate root that manages its addresses and identifiers while enforcing the relevant business invariants."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 28. What are value objects? Why do we use them?
 
@@ -1020,7 +1149,12 @@ In C#, value objects are often implemented as immutable classes or records. They
 
 **Exact concise answer to give:**
 
+```text
 "A value object represents a domain concept identified by its attributes rather than by a unique identity. We use it to encapsulate related values, enforce validation, and model domain rules clearly. Address and Money are good examples. I would generally make value objects immutable so that their values cannot change unexpectedly."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 29. Is an integer a value object? What is a value type in C#?
 
@@ -1062,7 +1196,12 @@ Also, avoid saying that all value types are always stored on the stack. The runt
 
 **Exact concise answer to give:**
 
+```text
 "In C#, an integer is a value type, meaning assignment copies its value rather than copying an object reference. But a DDD value object is a different concept: it represents something identified by its values rather than by identity. A DDD value object can be implemented using either a class or a struct. Also, I wouldn't say value types are always stored on the stack; their actual storage depends on their context."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 30. How do you decide where to draw microservice boundaries?
 
@@ -1107,7 +1246,12 @@ A business capability does not automatically need a separate microservice. Somet
 
 **Exact concise answer to give:**
 
+```text
 "I would identify service boundaries around business capabilities and bounded contexts rather than technical layers. I would look for independent business rules, data ownership, deployment needs, scalability requirements, and clear service responsibilities. At AgData, we had MDM services such as Product, Party, and Address, and TDM services such as Sales and Inventory. I would also consider whether the benefits of independent deployment and scaling justify the operational complexity of a separate microservice."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 31. What is the difference between loose coupling and temporal coupling?
 
@@ -1135,7 +1279,12 @@ This reduces temporal coupling, although it introduces eventual consistency and 
 
 **Exact concise answer to give:**
 
+```text
 "Loose coupling means components are independent of each other's internal implementation. Temporal coupling means components need to be available at the same time to complete an operation. Asynchronous messaging through Azure Service Bus can reduce temporal coupling because the producer and consumer don't need to execute simultaneously, although it introduces eventual consistency and retry-handling requirements."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 32. Have you worked with functional programming or functional design patterns?
 
@@ -1172,11 +1321,13 @@ Do not claim extensive functional-programming experience if you haven't applied 
 
 **Exact concise answer to give:**
 
+```text
 "My primary experience has been with object-oriented programming in C#. However, I'm familiar with functional programming concepts such as immutability, pure functions, higher-order functions, and function composition. I also use declarative LINQ transformations in C#. I understand the benefits of functional approaches, particularly predictable behaviour, testability, and reduced side effects."
+```
 
 ---
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Part 4 – Technical Leadership, AI and Career Questions
 
@@ -1207,7 +1358,12 @@ If the disagreement is significant, discuss it directly and document the decisio
 
 **Exact concise answer to give:**
 
+```text
 "I would evaluate the feedback based on its technical merit, not the reviewer's seniority. I would first understand why the reviewer is suggesting the change, whether it improves maintainability, performance, or consistency with our architecture. If it is a better approach, I would happily incorporate it. If I have a valid reason for my implementation, I would explain the business or technical constraints and work towards a mutually agreed solution. I see code reviews as a collaborative learning process."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 34. Why are you looking for a change?
 
@@ -1225,7 +1381,12 @@ Now you want to work on broader architectural responsibilities and more challeng
 
 **Exact concise answer to give:**
 
+```text
 "I've spent close to three years at AgData, where I had the opportunity to contribute to the evolution of the Data Platform from an MVP into a production-ready system. It was a valuable experience, particularly in microservices, event-driven architecture, data processing, and Azure. Having reached a relatively mature stage of that product, I'm now looking for an opportunity where I can take on broader technical ownership, contribute more to solution architecture, and work on challenging systems while continuing to remain hands-on."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 35. Have you used AI tools or AI agents in actual projects?
 
@@ -1252,7 +1413,12 @@ This shows that you understand AI-assisted development as an engineering workflo
 
 **Exact concise answer to give:**
 
+```text
 "Yes. At AgData, we used GitHub Copilot and developed a suite of agents that we referred to as our Super Agent. It was designed to assist developers across the development lifecycle. Given a story, it analysed the requirements, prepared an implementation plan, followed a TDD-oriented approach to generate code and tests, and then used a reviewer agent to inspect the output. I also contributed to maintaining the agent repository and improving its skills."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 36. How did you review AI-generated code?
 
@@ -1301,7 +1467,12 @@ Your agent workflow had a reviewer agent and CI/CD review support, but human rev
 
 **Exact concise answer to give:**
 
+```text
 "We treated AI-generated code as code that still required engineering validation. Our agents generated implementation code and unit tests, and a separate reviewer agent checked the output against our guidelines. Human reviewers still reviewed the pull requests, particularly for business correctness, architectural alignment, security, and maintainability. AI-assisted review reduced repetitive effort, but it did not replace engineering accountability."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 37. How many lines of code did the agents generate? Was manual QA feasible?
 
@@ -1327,7 +1498,12 @@ You should never suggest that the reviewer can skip important code simply becaus
 
 **Exact concise answer to give:**
 
+```text
 "The amount of generated code varied significantly depending on the complexity of the task, so I wouldn't quote a fixed LOC figure. I don't believe LOC is a meaningful measure of the review effort. We evaluated the scope and risk of the changes. AI-assisted review helped reduce repetitive review work, but human reviewers were still responsible for validating business logic, architectural decisions, and critical changes."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 38. Was human review only high-level, or did developers deeply inspect every generated line?
 
@@ -1354,7 +1530,12 @@ The correct message is that review should be risk-based, not blindly reduced.
 
 **Exact concise answer to give:**
 
+```text
 "We adopted a more efficient, risk-based review approach. The agents helped identify common issues and verify adherence to coding guidelines, which reduced repetitive review effort. However, changes involving business logic, security, persistence, or cross-service interactions still required deeper human review. I would never treat AI-generated code as automatically trustworthy."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 39. What was your individual contribution to the AI agent initiative?
 
@@ -1376,7 +1557,12 @@ Do not claim that you designed the entire agent architecture if that was not you
 
 **Exact concise answer to give:**
 
+```text
 "The overall concept and initial architecture of the Super Agent came from our architect. My contribution was primarily in using it in the development workflow, contributing to its separate repository, and helping evolve its skills and guidelines based on practical development requirements. Apart from that, I continued contributing to low-level designs, implementation, mentoring, and helping developers understand business requirements."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 40. How do you create or improve skills for AI agents?
 
@@ -1410,7 +1596,12 @@ Skills should be tested against real tasks. If an agent repeatedly makes the sam
 
 **Exact concise answer to give:**
 
+```text
 "I see agent skills as reusable instructions and domain knowledge that guide an agent towards consistent outcomes. For development agents, I would define repository conventions, architectural rules, coding standards, testing expectations, and specific workflows. I would keep the instructions actionable and validate them against real development tasks, continuously refining them based on recurring mistakes or gaps."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 41. Who designed and configured the AI agents?
 
@@ -1422,7 +1613,12 @@ You should clearly acknowledge the architect's contribution while highlighting y
 
 **Exact concise answer to give:**
 
+```text
 "The overall Super Agent initiative was conceptualized by our architect, who established its initial structure and workflow. It was maintained in a separate repository, and I contributed to that repository, particularly by helping improve its skills and guidelines based on our team's development experience."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 42. Are you comfortable relocating to Mysore and working in a hybrid model?
 
@@ -1436,7 +1632,12 @@ Keep the response positive and professional.
 
 **Exact concise answer to give:**
 
+```text
 "I'm open to considering relocation to Mysore. However, I would like to understand the working arrangement, the number of office days, relocation support, and the overall compensation structure before making a final commitment. If these aspects are mutually aligned, I would be happy to consider it."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 43. What is your current compensation and expected compensation?
 
@@ -1454,7 +1655,12 @@ If these figures are still current, explain the relocation consideration separat
 
 **Exact concise answer to give:**
 
+```text
 "My current annual compensation is approximately ₹47.17 lakh. Initially, I was considering around ₹50 lakh, but considering the relocation requirement and the overall opportunity, my expectation would be in the range of ₹55 lakh. I'm open to discussing the complete compensation structure and role expectations."
+```
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 44. What questions would you ask the interviewers about the company and role?
 
@@ -1476,9 +1682,11 @@ These questions demonstrate that you are evaluating the role as a long-term tech
 
 **Exact concise answer to give:**
 
+```text
 "I'd like to understand the current state of the platform, whether the team is building new solutions or modernizing existing systems, and what the major architectural challenges are. I'd also be interested in understanding the ownership expected from this role, particularly around solution design, technical decisions, mentoring, and hands-on development."
+```
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## What I would particularly focus on before your next Technical Architect interview
 
@@ -1490,11 +1698,17 @@ Looking at the questions in this interview, five areas where strengthening your 
 
 Focus on entities, aggregates, aggregate roots, value objects, bounded contexts, and domain invariants.
 
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ### 2. Clean Architecture
 
 **High priority**
 
 Understand dependency inversion, ownership of abstractions, persistence models versus domain models, and architectural testing.
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 3. Distributed Systems
 
@@ -1502,11 +1716,17 @@ Understand dependency inversion, ownership of abstractions, persistence models v
 
 Understand the transactional outbox, idempotency, eventual consistency, retries, optimistic concurrency, and message delivery guarantees.
 
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ### 4. Identity and Security
 
 **Important**
 
 Study OAuth 2.0, OpenID Connect, Entra External ID, MSAL, PKCE, JWT validation, BFF, and tenant-level authorization.
+
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ### 5. Architecture and Technical Leadership
 
@@ -1514,7 +1734,7 @@ Study OAuth 2.0, OpenID Connect, Entra External ID, MSAL, PKCE, JWT validation, 
 
 Practise requirement clarification, architectural trade-offs, design reviews, technical decision records, and risk-based code reviews.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## My assessment of your interview
 
@@ -1538,7 +1758,7 @@ That is the difference between presenting yourself as an experienced senior deve
 
 > **Important note:** The concise answers above are suggested interview responses, not claims that you implemented every technology discussed. In particular, keep your distinction between your actual MSAL experience and your architectural understanding clear.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Recommendation
 
@@ -1546,5 +1766,5 @@ Use these answers as a study guide first, not as scripts to memorize. Practise e
 
 The source transcript for these questions is your uploaded interview recording, **Standard recording 2 - Transcription.txt**.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
