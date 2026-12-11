@@ -729,9 +729,11 @@ Do not confuse this with mocking. Mocking replaces dependencies during behaviour
 
 This was one of the important questions in your interview.
 
+```text
 The guiding principle is the Dependency Inversion Principle: high-level business policies should not depend directly on low-level implementation details.
 
 The layer that needs a capability should generally own the abstraction.
+```
 
 For example:
 

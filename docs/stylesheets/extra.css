@@ -1,0 +1,4 @@
+.language-text.highlight pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
