@@ -1077,6 +1077,12 @@ Its identity remains the same even if the name or address changes.
 
 An **aggregate** is a consistency boundary around one or more domain objects. It has an aggregate root through which external objects interact with the aggregate.
 
+A **consistency boundary** is a group of related objects that must remain valid together. Changes inside the boundary should happen together so the group never ends up in an invalid state.
+
+For example, a bank account's balance and transaction history are related. When money is deposited, both should update consistently through the account aggregate root. Objects outside the boundary can be updated separately.
+
+Simple analogy: A classroom is one consistency boundary. A teacher updates the student list and attendance together. Another classroom is separate and does not need to change at the same time.
+
 For example:
 
 ```text
