@@ -26,6 +26,7 @@
 - [Thread Pool](%E2%9C%94%20Thread%20Pool.md)
 - [Entity Framework Interview Questions](Entity%20Framework%20Interview%20Questions.md)
 - [Feature Management Explainer](feature-management-explainer.md)
+- [FusionCache in .NET](FusionCache%20-%20.NET%20Caching%20Library.md)
 - [IEnumerable ParallelForEachAsync](IEnumerable%5BT%5D%20-%20ParallelForEachAsync%5BT%5D.md)
 - [Scoped Lifetimes in a Console App](Scoped%20lifetimes%20in%20a%20Console%20App.md)
 - [Serialization](Serialization.md)
