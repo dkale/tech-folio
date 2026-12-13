@@ -6,7 +6,7 @@
 - [2. The Analogy: A Smart Chef in a Kitchen](#2-the-analogy-a-smart-chef-in-a-kitchen)
 - [3. What an Agent Harness Does Under the Hood](#3-what-an-agent-harness-does-under-the-hood)
 - [4. Quick Usage Examples](#4-quick-usage-examples)
-- [5. Alternative Terminology & Further Reading](#5-alternative-terminology--further-reading)
+- [5. Alternative Terminology & Further Reading](#5-alternative-terminology-further-reading)
 - [6. Concrete Walkthrough: A Coding Agent Step-by-Step](#6-concrete-walkthrough-a-coding-agent-step-by-step)
 - [7. Comparison: Prompt Engineering vs. Context Engineering vs. Agent Harness](#7-comparison-prompt-engineering-vs-context-engineering-vs-agent-harness)
 

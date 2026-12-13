@@ -5,11 +5,11 @@ Source: [CodeProject article](http://www.codeproject.com/Articles/703634/SOLID-a
 ## Table of Contents
 
 1. [What SOLID Means](#what-solid-means)
-2. [S - Single Responsibility Principle (SRP)](#s---single-responsibility-principle-srp)
-3. [O - Open/Closed Principle (OCP)](#o---openclosed-principle-ocp)
-4. [L - Liskov Substitution Principle (LSP)](#l---liskov-substitution-principle-lsp)
-5. [I - Interface Segregation Principle (ISP)](#i---interface-segregation-principle-isp)
-6. [D - Dependency Inversion Principle (DIP)](#d---dependency-inversion-principle-dip)
+2. [S - Single Responsibility Principle (SRP)](#solid-srp)
+3. [O - Open/Closed Principle (OCP)](#solid-ocp)
+4. [L - Liskov Substitution Principle (LSP)](#solid-lsp)
+5. [I - Interface Segregation Principle (ISP)](#solid-isp)
+6. [D - Dependency Inversion Principle (DIP)](#solid-dip)
 7. [Consolidated SOLID Recap](#consolidated-solid-recap)
 8. [Further Learning](#further-learning)
 
@@ -24,6 +24,8 @@ SOLID is a set of five foundational object-oriented design principles used to bu
 - `D` stands for DIP (Dependency Inversion Principle)
 
 At a practical level, SOLID helps teams avoid rigid classes, fragile dependencies, and ripple-effect changes.
+
+<a id="solid-srp"></a>
 
 ## S - Single Responsibility Principle (SRP)
 
@@ -102,6 +104,8 @@ This revision improves SRP, but there are still concerns:
 
 A stronger version is to depend on `ILogger` and inject logger implementations. An even cleaner architecture may centralize exception handling in middleware/global handlers so domain classes focus strictly on business behavior.
 
+<a id="solid-ocp"></a>
+
 ## O - Open/Closed Principle (OCP)
 
 **Definition:** Software entities should be open for extension, but closed for modification.
@@ -177,6 +181,8 @@ Now new discount behavior is added by new subclasses instead of repeatedly editi
 - old, working code remains untouched
 - new behavior is isolated and test-focused
 - extensions are additive, not disruptive
+
+<a id="solid-lsp"></a>
 
 ## L - Liskov Substitution Principle (LSP)
 
@@ -298,6 +304,8 @@ Compiler enforces correct usage boundaries:
 
 ![][image3]
 
+<a id="solid-isp"></a>
+
 ## I - Interface Segregation Principle (ISP)
 
 **Definition:** Clients should not be forced to depend on interfaces they do not use.
@@ -363,6 +371,8 @@ iv1.Read();
 - old clients remain stable
 - new clients get new behavior
 - change is additive, not breaking
+
+<a id="solid-dip"></a>
 
 ## D - Dependency Inversion Principle (DIP)
 

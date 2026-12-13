@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [Adapter Pattern - Example](#adapter-pattern---example)
+- [Adapter Pattern - Example](#adapter-pattern-example)
 - [Sample Code:](#sample-code)
 - [When to use it?](#when-to-use-it)
 

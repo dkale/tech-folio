@@ -3,7 +3,7 @@
 ## Table of Contents
 
 - [What is facade Pattern](#what-is-facade-pattern)
-- [Facade Pattern - Example](#facade-pattern---example)
+- [Facade Pattern - Example](#facade-pattern-example)
 - [Sample Code:](#sample-code)
 - [When to use it?](#when-to-use-it)
 

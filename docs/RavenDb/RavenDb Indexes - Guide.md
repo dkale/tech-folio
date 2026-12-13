@@ -9,14 +9,14 @@
 4. [Map-Reduce Indexes (Intermediate)](#4-map-reduce-indexes-intermediate)
 5. [Summary Checklist for Beginners](#summary-checklist-for-beginners)
 6. [Multi-Map Indexes (Polymorphic Queries)](#6-multi-map-indexes-polymorphic-queries)
-7. [Indexing Deeply Nested Data & Fanout Guardrails](#7-indexing-deeply-nested-data--fanout-guardrails)
+7. [Indexing Deeply Nested Data & Fanout Guardrails](#7-indexing-deeply-nested-data-fanout-guardrails)
 8. [Storing Fields vs. Indexing Fields (Projections)](#8-storing-fields-vs-indexing-fields-projections)
-9. [Advanced Search: Full-Text Analysis & Term Vectors](#9-advanced-search-full-text-analysis--term-vectors)
+9. [Advanced Search: Full-Text Analysis & Term Vectors](#9-advanced-search-full-text-analysis-term-vectors)
 10. [Expert Architectural Summary](#expert-architectural-summary)
-11. [JavaScript Indexes — Overview](#11-javascript-indexes--overview)
+11. [JavaScript Indexes — Overview](#javascript-indexes-overview)
 12. [Indexing Related Documents (`LoadDocument`)](#12-indexing-related-documents-loaddocument)
-13. [Production Deployment & Administration](#13-production-deployment--administration)
-14. [JavaScript Indexes — Deep Dive](#14-javascript-indexes--deep-dive)
+13. [Production Deployment & Administration](#production-deployment-administration)
+14. [JavaScript Indexes — Deep Dive](#javascript-indexes-deep-dive)
     - [The Core Anatomy of a JS Index](#1-the-core-anatomy-of-a-js-index)
     - [Indexing Arrays and Nested Logic](#2-advanced-pattern-indexing-arrays-and-nested-logic)
     - [The JS Map-Reduce Pattern](#3-the-js-map-reduce-pattern)
@@ -38,6 +38,8 @@ RavenDB takes a strict stance: **Table scans are completely forbidden.** To achi
 
 Because indexing happens in the background, there is a tiny window of time (usually milliseconds) where the index is catching up. If you query the database exactly at that millisecond, RavenDB will still answer you immediately, but it will flag the result as **Stale**. RavenDB firmly believes it is better to give you a fast, slightly stale answer than to lock up your application or freeze your server.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
 ## 2. Auto Indexes vs. Static Indexes (Beginner)
@@ -46,6 +48,8 @@ You don't always have to write indexes yourself. RavenDB divides indexes into tw
 
 1. **Auto Indexes:** When you write a simple dynamic query in your code (e.g., "Find all Employees where FirstName is 'Robert'"), RavenDB looks to see if an index for that exists. If it doesn't, **RavenDB creates an Auto Index for you on the fly**.
 2. **Static Indexes:** These are indexes you write explicitly in your code or via the RavenDB Management Studio. You need these when your queries get complex, or when you want to optimize how data is searched.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ---
 
@@ -128,6 +132,8 @@ where LastName = 'King' and Country = 'UK'
 
 > **Crucial Intermediate Concept:** A common mistake is thinking an index works like a SQL View (returning only the columns you specified). In RavenDB, when you query an index, RavenDB uses the index to find the matching IDs, but **it returns the full, original raw documents** to your application unless you explicitly ask for a "Projection" (subset of fields).
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
 ## 4. Map-Reduce Indexes (Intermediate)
@@ -185,6 +191,8 @@ Result ukStats = session.Query<Employees_CountByCountry.Result, Employees_CountB
 Console.WriteLine($"UK has {ukStats.Count} employees.");
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
 ## Summary Checklist for Beginners
@@ -194,6 +202,8 @@ Console.WriteLine($"UK has {ukStats.Count} employees.");
 - **Auto-Pilot:** RavenDB generates Auto Indexes if you don't write them.
 - **Use Static Map Indexes** when you need custom searchable fields or want to combine data fields (like `FullName`).
 - **Use Map-Reduce Indexes** when you need instant aggregation, counting, or mathematical summaries across millions of documents.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ---
 
@@ -248,6 +258,8 @@ var results = session.Query<GlobalSearch.IndexEntry, GlobalSearch>()
     .ToList();
 // Returns a mix of index entries pointing to both Employees and Companies
 ```
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ---
 
@@ -307,6 +319,8 @@ If an order contains 500 line items, RavenDB creates 500 index entries for that 
 
 > **Expert Rule:** Keep your map outputs flat. If you need to index arrays, map them as a collection projection (`order.Lines.Select(x => x.ProductName)`) rather than splitting them into separate entries.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
 ## 8. Storing Fields vs. Indexing Fields (Projections)
@@ -351,6 +365,8 @@ var dashboardLines = session.Query<Employee, Employees_QuickSearch>()
     .ToList();
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
 ## 9. Advanced Search: Full-Text Analysis & Term Vectors
@@ -386,6 +402,8 @@ IList<Article> results = session.Query<Article, Articles_Search>()
     .ToList();
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
 ## Expert Architectural Summary
@@ -397,7 +415,11 @@ IList<Article> results = session.Query<Article, Articles_Search>()
 | **I/O Efficiency** | Fetching full documents back to the client. | Using **Stored Fields** and Projections to run queries purely in-memory from index components. |
 | **Search Intent** | Exact string matching (`==`). | Leveraging Lucene **Analyzers** and **Term Vectors** for intelligent lexical search. |
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
+
+<a id="javascript-indexes-overview"></a>
 
 ## 11. JavaScript Indexes — Overview
 
@@ -415,6 +437,8 @@ map("Employees", function (employee) {
     };
 });
 ```
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ---
 
@@ -443,7 +467,11 @@ public class Orders_ByCustomerName : AbstractIndexCreationTask<Order>
 
 > **Expert Note:** RavenDB tracks this dependency. If the Customer's name changes in their own document, RavenDB automatically marks the related `Order` index entries as stale and re-indexes them.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
+
+<a id="production-deployment-administration"></a>
 
 ## 13. Production Deployment & Administration
 
@@ -452,7 +480,11 @@ When updating an index in a production environment with millions of documents, r
 - **Rolling Index Deployments:** In a clustered environment (multiple server nodes), RavenDB can deploy an index change to one node at a time. This ensures your other nodes remain completely active and unaffected while the index rebuilds.
 - **Side-by-Side Indexing:** When you update an index definition, RavenDB builds a new hidden version of it in the background. The old version keeps serving your app's queries until the new index is 100% caught up. Once ready, RavenDB swaps them seamlessly with zero downtime.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
+
+<a id="javascript-indexes-deep-dive"></a>
 
 ## 14. JavaScript Indexes — Deep Dive
 
@@ -583,4 +615,6 @@ public class Orders_WithCustomerDetails_JS : AbstractJavaScriptIndexCreationTask
 
 - **Polyglot Teams:** If your backend stack uses Node.js or Python alongside .NET, writing indexes in JS ensures that *everyone* can read and modify the index definitions in the RavenDB Studio.
 - **Complex Data Scrubbing:** If you need to perform heavy text transformations, string splits, regex parsing, or deep conditional branches, standard JavaScript is often significantly cleaner to read than multi-line LINQ statements.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 - **Dynamic Document Fields:** If your documents store arbitrary JSON keys (like a dynamic `Metadata` dictionary) that you need to loop through and index programmatically, JS loops make it trivial.

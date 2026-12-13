@@ -3,7 +3,7 @@
 ## Table of Contents
 
 - [What is Command Pattern](#what-is-command-pattern)
-- [Command Pattern - Example](#command-pattern---example)
+- [Command Pattern - Example](#command-pattern-example)
 - [Who is what?](#who-is-what)
 - [When to use it?](#when-to-use-it)
 

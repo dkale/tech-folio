@@ -3,7 +3,7 @@
 ## Table of Contents
 
 - [What is Bridge Pattern](#what-is-bridge-pattern)
-- [Bridge Pattern - Example](#bridge-pattern---example)
+- [Bridge Pattern - Example](#bridge-pattern-example)
 - [Sample Code](#sample-code)
 - [When to use it?](#when-to-use-it)
 

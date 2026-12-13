@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [Criteria / Triggers for Horizontal Scaling](#criteria--triggers-for-horizontal-scaling)
+- [Criteria / Triggers for Horizontal Scaling](#criteria-triggers-for-horizontal-scaling)
 - [How It Works for Queue-Based Services (Competing Consumers)](#how-it-works-for-queue-based-services-competing-consumers)
 - [Prerequisites for Horizontal Scaling](#prerequisites-for-horizontal-scaling)
 - [Scaling Mechanisms](#scaling-mechanisms)
@@ -12,7 +12,7 @@
 - [Why CPU Isn't Always the Best Metric](#why-cpu-isnt-always-the-best-metric)
 - [Service Fabric's Role vs Your Application's Role](#service-fabrics-role-vs-your-applications-role)
 - [Making Queue Metrics Available to Service Fabric](#making-queue-metrics-available-to-service-fabric)
-- [Scaling Configuration & Stabilization](#scaling-configuration--stabilization)
+- [Scaling Configuration & Stabilization](#scaling-configuration-stabilization)
 - [Stateless vs Stateful Services](#stateless-vs-stateful-services)
 - [Architecture Recommendation for Event-Driven Systems](#architecture-recommendation-for-event-driven-systems)
 

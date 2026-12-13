@@ -14,7 +14,7 @@ Microsoft's REST API guidance and OWASP's API Security Top 10 are good foundatio
 
 - [1. Start with the API contract](#1-start-with-the-api-contract)
 - [2. Use OpenAPI as the contract](#2-use-openapi-as-the-contract)
-- [3. Authentication ≠ Authorization](#3-authentication--authorization)
+- [3. Authentication ≠ Authorization](#3-authentication-authorization)
 - [4. Object-level authorization is critical](#4-object-level-authorization-is-critical)
 - [5. Never trust client-supplied data](#5-never-trust-client-supplied-data)
 - [6. Establish a consistent HTTP semantics](#6-establish-a-consistent-http-semantics)

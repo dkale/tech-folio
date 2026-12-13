@@ -24,10 +24,10 @@
    - [Without auto-instrumentation (manual)](#without-auto-instrumentation-manual)
    - [With auto-instrumentation](#with-auto-instrumentation)
    - [.NET Example](#net-example)
-7. [The Mistakes Everyone Makes](#-the-mistakes-everyone-makes)
-8. [Your 30-Day Observability Roadmap](#️-your-30-day-observability-roadmap)
-9. [The TL;DR Cheat Sheet](#-the-tldr-cheat-sheet)
-10. [Final Thoughts](#-final-thoughts)
+7. [The Mistakes Everyone Makes](#the-mistakes-everyone-makes)
+8. [Your 30-Day Observability Roadmap](#your-30-day-observability-roadmap)
+9. [The TL;DR Cheat Sheet](#the-tldr-cheat-sheet)
+10. [Final Thoughts](#final-thoughts)
 
 ---
 

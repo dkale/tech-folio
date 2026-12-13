@@ -491,7 +491,7 @@ Task.Run:
 - Reuses threads for multiple operations
 - Auto-scales based on workload
 
-**Synchronization context:**
+### Synchronization Context
 - `await` captures current SynchronizationContext
 - By default, resumes on original thread/context
 - Critical for UI applications (must resume on UI thread)

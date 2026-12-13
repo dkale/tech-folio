@@ -1,14 +1,14 @@
 # My Questions for Conducting an Interview
 
 ## Table of Contents
-- [General, Leadership & Interview Approach](#general-leadership--interview-approach)
-- [Object-Oriented Programming, C# & .NET](#object-oriented-programming-c--net)
-- [Concurrency, Asynchronous & Reactive Programming](#concurrency-asynchronous--reactive-programming)
+- [General, Leadership & Interview Approach](#general-leadership-interview-approach)
+- [Object-Oriented Programming, C# & .NET](#object-oriented-programming-c-net)
+- [Concurrency, Asynchronous & Reactive Programming](#concurrency-asynchronous-reactive-programming)
 - [JavaScript](#javascript)
-- [Angular & RxJS](#angular--rxjs)
+- [Angular & RxJS](#angular-rxjs)
 - [Vue.js](#vuejs)
-- [Web Components, DOM & UI Concepts](#web-components-dom--ui-concepts)
-- [Globalization & Localization](#globalization--localization)
+- [Web Components, DOM & UI Concepts](#web-components-dom-ui-concepts)
+- [Globalization & Localization](#globalization-localization)
 
 ## General, Leadership & Interview Approach
 

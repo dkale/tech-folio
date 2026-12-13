@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [Prototype Pattern - Example](#prototype-pattern---example)
+- [Prototype Pattern - Example](#prototype-pattern-example)
 - [Sample Code:](#sample-code)
 - [When to use it?](#when-to-use-it)
 
