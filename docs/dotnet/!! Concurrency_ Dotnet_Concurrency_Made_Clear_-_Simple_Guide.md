@@ -87,6 +87,8 @@ Imagine an application receiving sensor readings:
 
 The device input is a stream, the queue is a channel, and each store operation is a task. Most production concurrency problems happen at the boundaries between those pieces.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 2. Tasks: Wait for Work to Finish
 
 ### A task is a promise
@@ -295,6 +297,8 @@ Choose an ownership model:
 
 Do not capture request-scoped services in untracked background work.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 3. Channels: Move Work Through a Queue
 
 ### A channel is an in-process async queue
@@ -412,6 +416,8 @@ If a consumer fails, blocked producers need to be canceled or released. `Task.Wh
 
 Measure the real workload: end-to-end latency, queue age, producer wait time, allocations, throughput, and behavior under overload. `SingleReader` and `SingleWriter` describe your usage contract; they are not runtime locks.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 4. Observables: React to Event Streams
 
 ### The observer contract
@@ -510,6 +516,8 @@ public sealed record ItemResult<T>(
 
 Unexpected infrastructure failures should still reach a supervisor instead of being silently converted into successful values.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 5. Reliability: Say What the System Guarantees
 
 ### Accepted, processed, and durable are different
@@ -600,6 +608,8 @@ A clean shutdown normally follows this sequence:
 Use separate signals for “stop receiving” and “abort processing.” Passing an already-canceled host token through the normal drain path can abandon work immediately.
 
 Cancellation cannot forcibly terminate code that ignores it, so durable recovery is needed for work that may remain in an uncertain state.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## 6. Putting the Pieces Together
 
@@ -733,6 +743,8 @@ A production version should preserve the first non-cancellation failure, cancel 
 
 The key guarantee is bounded, supervised in-memory processing. It is not durable ingestion. If the process crashes, buffered readings are gone unless they were persisted elsewhere.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 7. Before Shipping
 
 Use this as a review checklist:
@@ -753,6 +765,8 @@ Use this as a review checklist:
 - Deadline expiry reports unfinished work.
 - Metrics cover rejection, backlog age, processing failures, and recovery lag.
 - Tests cover overload, worker failure, cancellation, restart, and duplicate delivery.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## 8. Quick Decision Guide
 
@@ -785,3 +799,5 @@ Decide whether to wait, shed work, batch, reject, or persist. Make the choice vi
 Classify failures, make the operation idempotent, cap attempts, add jitter, and preserve a recovery path when retries are exhausted.
 
 The durable design principle is simple: make the boundary, ownership, capacity, failure policy, and guarantee explicit. Once those are explicit, the concurrency primitives become much easier to choose and test.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>

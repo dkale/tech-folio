@@ -208,7 +208,7 @@ Safer C# approaches include:
 
 Use immutable data, pure functions, or message passing where possible. The fewer things multiple workers can change, the fewer races you can have.
 
-Example:
+**Example:**
 
 Instead of two threads updating the same `OrderStatus` object, create a new immutable status record and replace the whole reference in one controlled place.
 
@@ -216,7 +216,7 @@ Instead of two threads updating the same `OrderStatus` object, create a new immu
 
 Locks, mutexes, semaphores, monitors, and critical sections ensure that only one execution path can modify a protected resource at a time.
 
-Example:
+**Example:**
 
 ```csharp
 private readonly object _lock = new();
@@ -237,7 +237,7 @@ Without the `lock`, concurrent calls can lose updates.
 
 For simple shared values like counters or flags, atomic increment, compare-and-swap, or atomic exchange is often safer and faster than manual locking.
 
-Example:
+**Example:**
 
 ```csharp
 Interlocked.Increment(ref _count);
@@ -249,7 +249,7 @@ This performs the increment as one atomic operation.
 
 Concurrent collections, synchronized queues, and lock-free structures reduce the chance of incorrect manual coordination.
 
-Example:
+**Example:**
 
 If many worker threads add items to a shared collection, use `ConcurrentQueue<T>` instead of `List<T>`. A plain `List<T>` can become corrupted or throw exceptions when written concurrently.
 
@@ -257,7 +257,7 @@ If many worker threads add items to a shared collection, use `ConcurrentQueue<T>
 
 Make one thread, process, or service the sole writer for a piece of state. Others can read or send requests instead of writing directly.
 
-Example:
+**Example:**
 
 A background worker owns updates to an in-memory cache. Other threads do not modify the cache directly; they submit requests through a queue.
 
@@ -265,7 +265,7 @@ A background worker owns updates to an in-memory cache. Other threads do not mod
 
 Race conditions are not limited to in-memory code. Use transactions, row or version checks, unique constraints, and appropriate isolation levels to prevent lost or conflicting updates.
 
-Example:
+**Example:**
 
 Two users edit the same customer record. Use a row version column so the second update fails if the record changed after it was read.
 
@@ -282,7 +282,7 @@ The flow works like this:
 7. The database sees the row is now version `43`, so the update affects `0` rows.
 8. The application treats that as a concurrency conflict and tells User B the record changed since they loaded it.
 
-Conceptually, the SQL looks like this:
+**Conceptually, the SQL looks like this:**
 
 ```sql
 UPDATE Customer
@@ -293,7 +293,7 @@ WHERE Id = @Id
 
 If another update already changed the row, the `WHERE` clause no longer matches, so the second write is rejected.
 
-Why this helps:
+**Why this helps:**
 
 - It prevents silent overwrites.
 - It does not block readers with long locks.
@@ -303,7 +303,7 @@ Why this helps:
 
 In distributed systems, retries happen. If the same operation can safely run multiple times, timing issues become less dangerous.
 
-Example:
+**Example:**
 
 If a payment API receives the same request twice, use an idempotency key so the second request returns the first result instead of charging the customer again.
 
@@ -311,7 +311,7 @@ If a payment API receives the same request twice, use an idempotency key so the 
 
 Examples include job queues, actor models, event serialization, and single-threaded executors for sensitive workflows.
 
-Example:
+**Example:**
 
 Instead of letting five workers update the same account balance directly, place balance updates into a single queue and process them one at a time.
 
@@ -319,14 +319,14 @@ Instead of letting five workers update the same account balance directly, place 
 
 This is a classic race:
 
-- Check whether a value exists
-- Assume it still has the same state later
+1. Check whether a value exists.
+2. Assume it still has the same state later.
 
 Another thread may change it in between. Combine the check and update into one atomic or transactional operation.
 
-Example:
+**Example:**
 
-Bad pattern:
+**Bad pattern:**
 
 ```csharp
 if (!_users.ContainsKey(id))
@@ -341,7 +341,7 @@ Another thread might add the same key between the check and the write. A safer a
 
 Document invariants, define what can run in parallel, and identify which state needs protection. Race conditions are often design bugs, not just coding mistakes.
 
-Example:
+**Example:**
 
 Write down that only the subscription processing service is allowed to transition a subscription from `Pending` to `Active`. That prevents multiple services from racing to perform the same state change.
 
@@ -349,7 +349,7 @@ Write down that only the subscription processing service is allowed to transitio
 
 Use repeated parallel tests, fuzzing, stress tests, and tools like thread sanitizers or race detectors. These bugs often do not show up in normal unit tests.
 
-Example:
+**Example:**
 
 Run a test that starts 100 tasks, each incrementing the same counter 10,000 times. If the final result varies across runs, the code likely has a race.
 
@@ -357,7 +357,7 @@ Run a test that starts 100 tasks, each incrementing the same counter 10,000 time
 
 These do not prevent races directly, but they help contain damage and make failures observable instead of silent.
 
-Example:
+**Example:**
 
 If two services both try to process the same message, a timeout plus duplicate-message detection can stop the system from hanging forever and can surface the conflict in logs or metrics.
 
