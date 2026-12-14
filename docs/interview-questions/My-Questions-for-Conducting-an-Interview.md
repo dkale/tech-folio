@@ -1,336 +1,418 @@
 # My Questions for Conducting an Interview
 
+<a id="table-of-contents"></a>
 ## Table of Contents
+
 - [General, Leadership & Interview Approach](#general-leadership-interview-approach)
 - [Object-Oriented Programming, C# & .NET](#object-oriented-programming-c-net)
+    - [What is the “Direct Connection” and “Indirect Connection” with respect to Entity Framework? (Diaspark Interview)](#oop-direct-connection-indirect-connection)
+    - [What are eager loading and lazy loading in Entity Framework?](#oop-eager-lazy-loading)
+    - [What is the difference between static and singleton?](#oop-static-singleton)
+    - [What are SOLID principles?](#oop-solid-principles)
+    - [What is dependency injection?](#oop-dependency-injection)
+    - [What is a module? How do you implement lazy loading?](#oop-module-lazy-loading)
+    - [How can an existing ASP.NET application support an Angular application?](#oop-extend-existing-aspnet-angular)
 - [Concurrency, Asynchronous & Reactive Programming](#concurrency-asynchronous-reactive-programming)
+    - [What is reactive programming? What is responsive programming?](#concurrency-reactive-responsive-programming)
+    - [What is multithreading?](#concurrency-multithreading)
+    - [What is asynchronous programming?](#concurrency-asynchronous-programming)
+    - [How would you implement a timeout for an asynchronous operation?](#concurrency-async-operation-timeout)
+    - [What is the difference between concurrency and parallelism?](#concurrency-vs-parallelism)
+    - [Is JavaScript multithreaded?](#javascript-multithread)
+    - [How can multithreading be achieved in JavaScript?](#javascript-achieve-multithreading)
+    - [What is required for a language to be multithreaded?](#javascript-multithread-requirements)
+    - [What are Web Workers?](#javascript-web-workers)
+    - [What are the event queue and event loop?](#javascript-event-queue-event-loop)
 - [JavaScript](#javascript)
+    - [What is the difference between `==` and `===` in JavaScript?](#javascript-equality)
+    - [What are JavaScript closures? When would you use them?](#javascript-closures)
+    - [What are promises?](#javascript-promises)
+    - [What is `async` and `await` in JavaScript?](#javascript-async-await)
+    - [How does `this` work in JavaScript?](#javascript-this-context)
+    - [What is hoisting?](#javascript-hoisting)
+    - [What does the `getSecretIdentity` example output, and why?](#javascript-getsecretidentity)
+    - [In what order are the numbers 1–4 logged, and why?](#javascript-event-loop-order)
 - [Angular & RxJS](#angular-rxjs)
+    - [What are Observables, hot and cold Observables, BehaviorSubject, ReplaySubject, and EventEmitter?](#angular-observables)
+    - [What is the difference between `ngOnInit()` and a constructor? Where should each be used?](#angular-ngoninit-constructor)
+    - [What are Angular lifecycle hooks, and why are they used?](#angular-lifecycle-hooks)
+    - [How does Angular change detection work? What is `ChangeDetectionStrategy`?](#angular-change-detection)
+    - [What are decorators?](#angular-decorators)
+    - [What is content projection?](#angular-content-projection)
+    - [What is tree shaking in Angular?](#angular-tree-shaking)
 - [Vue.js](#vuejs)
+    - [Explain the `<slot>` element in Vue.js.](#vue-slot)
+    - [What is a scoped slot in Vue.js?](#vue-scoped-slot)
+    - [What is a single-file component?](#vue-single-file-component)
 - [Web Components, DOM & UI Concepts](#web-components-dom-ui-concepts)
+    - [What are Web Components?](#web-components)
+    - [What is Shadow DOM? What is Virtual DOM? What is the difference?](#web-shadow-virtual-dom)
+    - [What is `ViewEncapsulation`?](#web-view-encapsulation)
 - [Globalization & Localization](#globalization-localization)
+    - [What is globalization and localization?](#globalization-localization-concepts)
+    - [How could you add a method to a `Date` instance that returns the next day?](#globalization-next-day-date-method)
 
+---
+
+<a id="general-leadership-interview-approach"></a>
 ## General, Leadership & Interview Approach
 
-- Have you worked closely on the basics of the technology or simply worked on the business implementation?
-- Will you be able to work independently, drive yourself, or lead a team? Do you have experience of leading a team?
-- Rate yourself: OOPS, JavaScript, Angular, Vue
+- Have you worked closely with the basics of the technology, or only with the business implementation?
+- Will you be able to work independently, drive yourself, or lead a team? Do you have experience leading a team?
+- Rate yourself in OOP, JavaScript, Angular, and Vue.
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="object-oriented-programming-c-net"></a>
 ## Object-Oriented Programming, C# & .NET
 
-### What is the “Direct Connection” and “Indirect Connection” w.r.t Entity Framework? (Diaspark Interview)
+<a id="oop-direct-connection-indirect-connection"></a>
+### What is the “Direct Connection” and “Indirect Connection” with respect to Entity Framework? (Diaspark Interview)
 
-### What is Eager loading and Lazy loading in Entity Framework?
+<a id="oop-eager-lazy-loading"></a>
+### What are eager loading and lazy loading in Entity Framework?
 
+<a id="oop-static-singleton"></a>
 ### What is the difference between static and singleton?
 
-OOPS
+**OOP**
 
-What are SOLID Principles?
+<a id="oop-solid-principles"></a>
+### What are SOLID principles?
 
-What is dependency injection?
+<a id="oop-dependency-injection"></a>
+### What is dependency injection?
 
-What is a module? How do you implement lazy loading?
+<a id="oop-module-lazy-loading"></a>
+### What is a module? How do you implement lazy loading?
 
-How to extend an existing ASP.NET application to support an Angular application as a part of it.
+<a id="oop-extend-existing-aspnet-angular"></a>
+### How can an existing ASP.NET application support an Angular application?
 
-[↑ Back to Top](#table-of-contents)
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="concurrency-asynchronous-reactive-programming"></a>
 ## Concurrency, Asynchronous & Reactive Programming
 
-What is Reactive Programming? What is Responsive Programming?
+<a id="concurrency-reactive-responsive-programming"></a>
+### What is reactive programming? What is responsive programming?
 
-What is multi-threading?
+<a id="concurrency-multithreading"></a>
+### What is multithreading?
 
-What is asynchronous programming?
+<a id="concurrency-asynchronous-programming"></a>
+### What is asynchronous programming?
 
-Difference between Concurrency and Parallelism?
+<a id="concurrency-async-operation-timeout"></a>
+### How would you implement a timeout for an asynchronous operation?
 
-Concurrency means executing multiple tasks at the same time but not necessarily simultaneously. When you have to perform more than one task but you have a single resource then we go for concurrency. In a single-core environment, concurrency is achieved by context switching.
+```csharp
+// Approach 1: CancellationTokenSource with timeout
+using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+await SomeOperationAsync(cts.Token); // throws OperationCanceledException on timeout
 
-Parallelism is like performing more than one task simultaneously like you can sing and bath together. Now you are doing the tasks in parallel.
+// Approach 2: Task.WhenAny race
+var operationTask = SomeOperationAsync();
+var completed = await Task.WhenAny(operationTask, Task.Delay(TimeSpan.FromSeconds(5)));
+if (completed != operationTask)
+    throw new TimeoutException();
+return await operationTask;
+```
 
-The term asynchronous is related to thread execution. In an asynchronous model, when one task gets executed, you can switch to a different task without waiting for the previous task to get completed.
+<a id="concurrency-vs-parallelism"></a>
+### What is the difference between concurrency and parallelism?
 
-Asynchronous programming helps us to achieve concurrency. Asynchronous programming in a multi-threaded environment is a way to achieve parallelism.
+Concurrency means executing multiple tasks at the same time but not necessarily simultaneously. When more than one task must be performed with a single resource, concurrency is used. In a single-core environment, concurrency is achieved through context switching.
 
-Is JS Multithread?
+Parallelism means performing more than one task simultaneously, such as singing and bathing at the same time.
 
-How to achieve multi-threading in JS?
+The term asynchronous is related to thread execution. In an asynchronous model, when one task executes, the system can switch to another task without waiting for the previous task to complete.
 
-JS is not MT bcos JS interpreter in browser is single threaded. You can use setTimeout to allow somesort of scheduling and "fake" concurrecy.
+Asynchronous programming helps achieve concurrency. In a multithreaded environment, asynchronous programming is one way to achieve parallelism.
 
-What is required for JS(or any other language) to be multi-threaded?
+<a id="javascript-multithread"></a>
+### Is JavaScript multithreaded?
 
-Shared memory, locks, semaphors and other concurrent programming tools.
+<a id="javascript-achieve-multithreading"></a>
+### How can multithreading be achieved in JavaScript?
 
-What are Web Workers?
+JavaScript is not multithreaded because the browser's JavaScript interpreter is single-threaded. `setTimeout()` can provide scheduling and "fake" concurrency.
 
-A web worker is a JavaScript that runs in the background, independently of other scripts, without affecting the performance of the page. You can continue to do whatever you want: clicking, selecting things, etc., while the web worker runs in the background.
+<a id="javascript-multithread-requirements"></a>
+### What is required for a language to be multithreaded?
 
-What is Event Queue, Event Loop?
+Shared memory, locks, semaphores, and other concurrent programming tools.
 
-[↑ Back to Top](#table-of-contents)
+<a id="javascript-web-workers"></a>
+### What are Web Workers?
 
+A Web Worker is a JavaScript script that runs in the background independently of other scripts without affecting page performance. The user can continue interacting with the page while the worker runs.
+
+<a id="javascript-event-queue-event-loop"></a>
+### What are the event queue and event loop?
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
+<a id="javascript"></a>
 ## JavaScript
 
-Difference between == and === operator in JS?
+<a id="javascript-equality"></a>
+### What is the difference between `==` and `===` in JavaScript?
 
+<a id="javascript-closures"></a>
 ### What are JavaScript closures? When would you use them?
 
-Two one sentence summaries:
+**Two one-sentence summaries**
 
-A closure is the local variables for a function - kept alive after the function has returned, or
+- A closure is the local variables for a function kept alive after the function has returned.
+- A closure is a stack frame that is not deallocated when the function returns.
 
-A closure is a stack-frame which is not deallocated when the function returns.
-
-A closure takes place when a function creates an environment that binds local variables to it in such a way that they are kept alive after the function has returned. A closure is a special kind of object that combines two things: a function, and any local variables that were in-scope at the time that the closure was created.
+A closure occurs when a function creates an environment that binds local variables to it so those variables remain alive after the function returns. A closure combines a function with any variables that were in scope when the closure was created.
 
 The following code returns a reference to a function:
 
 ```javascript
 function sayHello2(name) {
-var text = ‘Hello ‘ + name;	// local variable
-var sayAlert = function() {
+    var text = 'Hello ' + name; // local variable
+    var sayAlert = function() {
+        alert(text);
+    };
+    return sayAlert;
+}
+
+var test = sayHello2(' World'); // matches the function name above
+test();
 ```
 
-alert(text);
+Closures reduce the need to pass state around the application. The inner function has access to the variables in the outer function, so the information does not need to be stored elsewhere.
 
-```javascript
-}
-return sayAlert;
-}
-```
+This is important when the inner function is called after the outer function has exited. The most common example is an event handler. In that case, the caller does not control the arguments passed to the function, so a closure is useful for retaining state.
 
-test = sayHello(' World')
+<a id="javascript-promises"></a>
+### What are promises?
 
-test()
+<a id="javascript-async-await"></a>
+### What is `async` and `await` in JavaScript?
 
-Closures reduce the need to pass state around the application. The inner function has access to the variables in the outer function so there is no need to store the information somewhere that the inner function can get it.
-
-This is important when the inner function will be called after the outer function has exited. The most common example of this is when the inner function is being used to handle an event. In this case you get no control over the arguments that are passed to the function so using a closure to keep track of state can be very convenient.
-
-What are promises?
-
-What is async and await in JS?
-
-### How this works in JavaScript : What is the result of the following code ? Explain your answer.
+<a id="javascript-this-context"></a>
+### How does `this` work in JavaScript?
 
 ```javascript
 var fullname = 'John Doe';
 var obj = {
-```
-
-fullname: 'Colin Ihrig',
-
-prop: {
-
-fullname: 'Aurelio De Rosa',
-
-getFullname: function() {
-
-```javascript
-return this.fullname;
-}
-}
+    fullname: 'Colin Ihrig',
+    prop: {
+        fullname: 'Aurelio De Rosa',
+        getFullname: function() {
+            return this.fullname;
+        }
+    }
 };
+
 console.log(obj.prop.getFullname());
 var test = obj.prop.getFullname;
 console.log(test());
 ```
 
-Answer:
+**Answer**
 
-The code prints Aurelio De Rosa and John Doe. The reason is that the context of a function, what is referred with the ‘this’ keyword, in JavaScript depends on how a function is invoked, not how it’s defined.
+The code prints `Aurelio De Rosa` and `John Doe`. The reason is that the context of a function, represented by the `this` keyword, depends on how the function is invoked rather than how it is defined.
 
-In the first console.log() call, getFullName() is invoked as a function of the obj.prop object. So, the context refers to the latter and the function returns the fullname property of this object. On the contrary, when getFullName() is assigned to the test variable, the context refers to the global object (window). This happens because test is implicitly set as a property of the global object. For this reason, the function returns the value of a property called fullName of window, which in this case is the one the code set in the first link of the snippet.
+In the first `console.log()` call, `getFullname()` is invoked as a method of `obj.prop`, so its context is that object and it returns `Aurelio De Rosa`. When `getFullname` is assigned to `test`, it is invoked as a global function, so `this` refers to the global object. The global object has a `fullname` property set to `John Doe`.
 
-### Hoisting : What’s the result of executing this code and why.
-
-```javascript
-function test() {
-console.log(a);
-console.log(foo());
-var a = 1;
-function foo() {
-return 2;
-}
-}
-```
-
-test();
-
-Answer:
-
-The result of this code is undefined and 2.
-
-The reason is that both variables and functions are hoisted (moved at the top of the function) but variables don’t retain any assigned value. So, at the time the variable a is printed, it exists in the function (it’s declared) but it’s still undefined. Stated in other words, the code above is equivalent to the following:
+<a id="javascript-hoisting"></a>
+### What is hoisting?
 
 ```javascript
 function test() {
-var a;
-function foo() {
-return 2;
-}
-console.log(a);
-console.log(foo());
-```
+    console.log(a);
+    console.log(foo());
+    var a = 1;
 
-a = 1;
-
-```javascript
+    function foo() {
+        return 2;
+    }
 }
-```
 
 test();
+```
 
-### What will the following code output to the console and why:
+**Answer**
+
+The code outputs `undefined` and `2`.
+
+Variables and function declarations are hoisted, but variables do not retain assigned values during hoisting. At the time `a` is printed, it exists in the function but is still `undefined`. The code is equivalent to:
+
+```javascript
+function test() {
+    var a;
+
+    function foo() {
+        return 2;
+    }
+
+    console.log(a);
+    console.log(foo());
+    a = 1;
+}
+
+test();
+```
+
+<a id="javascript-getsecretidentity"></a>
+### What does the `getSecretIdentity` example output, and why?
 
 ```javascript
 var hero = {
-```
-
-_name: 'John Doe',
-
-getSecretIdentity: function (){
-
-```javascript
-return this._name;
-}
+    _name: 'John Doe',
+    getSecretIdentity: function() {
+        return this._name;
+    }
 };
+
 var stoleSecretIdentity = hero.getSecretIdentity;
 console.log(stoleSecretIdentity());
 console.log(hero.getSecretIdentity());
 ```
 
-What is the issue with this code and how can it be fixed ?
+**What is the issue, and how can it be fixed?**
 
-Answer:
+The code outputs:
 
-The code will output:
-
+```text
 undefined
-
 John Doe
-
-The first console.log prints undefined because we are extracting the method from the hero object, so stoleSecretIdentity() is being invoked in the global context (i.e., the window object) where _name property does not exist.
-
-One way to fix the stoleSecretIdentity() function is as follows:
-
-```javascript
-var stoleSecretIdentiy = hero.getSecretIdentity.bind(hero);
 ```
 
-### In what order will the numbers 1-4 be logged to the console when the code below is executed ? Why ?
+The first `console.log()` prints `undefined` because `stoleSecretIdentity` is extracted from `hero` and invoked in the global context, where `_name` does not exist.
 
-(function() {
+One way to fix the function is to bind it to `hero`:
 
 ```javascript
-console.log(1);
-setTimeout(function() {console.log(2)}, 1000);
-setTimeout(function() {console.log(3)}, 0);
-console.log(4);
+var stoleSecretIdentity = hero.getSecretIdentity.bind(hero);
+```
+
+<a id="javascript-event-loop-order"></a>
+### In what order are the numbers 1–4 logged, and why?
+
+```javascript
+(function() {
+    console.log(1);
+    setTimeout(function() {
+        console.log(2);
+    }, 1000);
+    setTimeout(function() {
+        console.log(3);
+    }, 0);
+    console.log(4);
 })();
 ```
 
-Answer:
+**Answer**
 
-The values will be logged in the following order:
+The values are logged in this order:
 
+```text
 1
-
 4
-
 3
-
 2
-
-Let’s first explain the parts of this that are presumably more obvious:
-
-1 and 4 are displayed first since they are logged by simple calls to console.log() without any delay.
-
-2 is displayed after 3 because 2 is being logged after a delay of 1000 msecs (i.e. 1 second) whereas 3 is being logged after a delay of 0 msecs.
-
-OK, fine. But if 3 is being logged after a delay of 0 msecs, doesn’t that mean it is being logged right away ? And, if so, shouldn’t it be logged before 4, since 4 is being logged by a later line of code ?
-
-The answer has to do with properly understanding JavaScript events and timing.
-
-The browser has an event loop which checks the event queue and processes pending events. For example, if an event happens in the background (e.g., a script onload event while the browser is busy (e.g., processing an onclick), the event gets appended to the queue. When the onclick handler is complete, the queue is checked and the event is then handled (e.g., the onload script is executed).
-
-Similarly, setTimeout() also puts execution of its referenced function into the event queue if the browser is busy.
-
-When a value of zero is passed as the second argument to setTimeout(), it attempts to execute the specified function “as soon as possible”. Specifically, execution of the function is placed on the event queue to occur on the next timer tick. Note, though, that this is not immediate; the function is not executed until the next tick. That’s why in the above example, the call to console.log(4) occurs before the call to console.log(3) (since the call to console.log(3) is invoked via setTimeout, so it is slightly delayed.
-
-[↑ Back to Top](#table-of-contents)
-
-## Angular & RxJS
-
-What are Observable? Hot-Cold? BehaviorSubject? ReplaySubject? EventEmitter?
-
-Difference between ngOnInit() and constructor()? What kind of code you will write where?
-
-What are Angular Lifecycle Hooks and why are they ?
-
-How does angular change detection work? ChangeDetectionStrategy?
-
-What are Decorators?
-
-What is content projection?
-
-What is Tree Shaking in Angular?
-
-Tree shaking is a step in a build process that removes unused code so the application becomes smaller. It can be visualised as shaking a physical tree causing dead branches and leaves to fall off.
-
-[↑ Back to Top](#table-of-contents)
-
-## Vue.js
-
-Explain what the <slot> element is in Vue.js.
-
-With Vue slots, you can structure an HTML interface (like with TypeScript), which you can then use as a guide to build out your components by template injection. It is a very scalable and efficient solution for passing down template code from one component to another.
-
-What is a scoped slot in Vue.js?
-
-A scoped slot in Vue.js is a way to pass data from a parent component to a child component, allowing the child component to render content based on that data. The slot provides a template that the parent can fill in with data, and the child component can use that data to render content in a specific way. The scope of the data is limited to the child component, hence the term "scoped" slot.
-
-What is a single-file component?
-
-[↑ Back to Top](#table-of-contents)
-
-## Web Components, DOM & UI Concepts
-
-What are Web components?
-
-What is Shadow DOM, Virtual DOM, Difference?
-
-What is ViewEncapsulation?
-
-[↑ Back to Top](#table-of-contents)
-
-## Globalization & Localization
-
-What is Globalization/Localization?
-
-Globalization is making software adaptable to different languages and regions, so it’s available around the world.
-
-Localization is adapting software for a particular region or language. It involves not only the language but also cultural elements specific to a region, such as the preferred date and time format, currency and number formatting, and units of measurement.
-
-How could you write a method on an instance of a date which will give you the next day ?
-
-I have to declare a method on the prototype of the Date object. To get access to the current value of the instance of the date, I will use this.
-
-```javascript
-Date.prototype.nextDay = function(){
-var currentDate = this.getDate();
-return new Date(this.setDate(currentDate +1));
-}
-var date = new Date();
 ```
 
-date; //Fri May 16 2014 20:47:14 GMT-0500 (Central Daylight Time)
+The calls to `console.log(1)` and `console.log(4)` execute immediately. The call to `console.log(2)` is delayed by 1000 milliseconds, while the call to `console.log(3)` is delayed by zero milliseconds.
 
-date.nextDay();//Sat May 17 2014 20:47:14 GMT-0500 (Central Daylight Time)
+Although `setTimeout()` with a zero delay attempts to execute the function as soon as possible, it does not execute immediately. It places the function on the event queue for the next timer tick. Therefore, `console.log(4)` executes before `console.log(3)`.
 
-[↑ Back to Top](#table-of-contents)
+The browser event loop checks the event queue and processes pending events. If an event occurs while the browser is busy, it is appended to the queue. When the current task completes, the event loop processes the queued event.
+
+`setTimeout()` also places the referenced function in the event queue when the browser is busy.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
+<a id="angular-rxjs"></a>
+## Angular & RxJS
+
+<a id="angular-observables"></a>
+### What are Observables, hot and cold Observables, BehaviorSubject, ReplaySubject, and EventEmitter?
+
+<a id="angular-ngoninit-constructor"></a>
+### What is the difference between `ngOnInit()` and a constructor? Where should each be used?
+
+<a id="angular-lifecycle-hooks"></a>
+### What are Angular lifecycle hooks, and why are they used?
+
+<a id="angular-change-detection"></a>
+### How does Angular change detection work? What is `ChangeDetectionStrategy`?
+
+<a id="angular-decorators"></a>
+### What are decorators?
+
+<a id="angular-content-projection"></a>
+### What is content projection?
+
+<a id="angular-tree-shaking"></a>
+### What is tree shaking in Angular?
+
+Tree shaking is a build step that removes unused code so the application becomes smaller. It can be visualized as shaking a physical tree so dead branches and leaves fall off.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
+<a id="vuejs"></a>
+## Vue.js
+
+<a id="vue-slot"></a>
+### Explain the `<slot>` element in Vue.js.
+
+With Vue slots, you can structure an HTML interface, similar to TypeScript, and use it as a guide to build components through template injection. This is a scalable and efficient way to pass template code from one component to another.
+
+<a id="vue-scoped-slot"></a>
+### What is a scoped slot in Vue.js?
+
+A scoped slot lets a parent component pass data to a child component so the child can render content based on that data. The slot provides a template that the parent fills with data, and the child uses that data to render content in a specific way. The data's scope is limited to the child component.
+
+<a id="vue-single-file-component"></a>
+### What is a single-file component?
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
+<a id="web-components-dom-ui-concepts"></a>
+## Web Components, DOM & UI Concepts
+
+<a id="web-components"></a>
+### What are Web Components?
+
+<a id="web-shadow-virtual-dom"></a>
+### What is Shadow DOM? What is Virtual DOM? What is the difference?
+
+<a id="web-view-encapsulation"></a>
+### What is `ViewEncapsulation`?
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
+<a id="globalization-localization"></a>
+## Globalization & Localization
+
+<a id="globalization-localization-concepts"></a>
+### What is globalization and localization?
+
+Globalization makes software adaptable to different languages and regions so it can be used around the world.
+
+Localization adapts software for a particular region or language. It includes not only language but also cultural elements such as date and time formats, currency and number formats, and units of measurement.
+
+<a id="globalization-next-day-date-method"></a>
+### How could you add a method to a `Date` instance that returns the next day?
+
+Declare a method on the `Date` object's prototype. Use `this` to access the current value of the `Date` instance.
+
+```javascript
+Date.prototype.nextDay = function() {
+    var currentDate = this.getDate();
+    return new Date(this.setDate(currentDate + 1));
+};
+
+var date = new Date();
+console.log(date); // Fri May 16 2014 20:47:14 GMT-0500
+console.log(date.nextDay()); // Sat May 17 2014 20:47:14 GMT-0500
+```
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
