@@ -4,6 +4,7 @@ Interview preparation, technical assessments, and programming exercises.
 
 - [AgData Technical Screening Assessment](AgData-Technical-Screening-Assessment.md)
 - [Architecture Interview Preparation](architecture_interview_preparation.md)
+- [Cordance Interview Questions](cordance-interview-questions.md)
 - [Exceedance .NET Technical Architect Interview Preparation](Xceedance_DotNet_Technical_Architect_Interview.md)
 - [How to Ensure That Code Is Testable](How-to-ensure-that-the-code-is-testable.md)
 - [How to Prevent Duplicate Entity Creation in Microservices](How-to-prevent-duplicate-entity-creation-in-micro-services-architecture.md)
