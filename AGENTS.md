@@ -40,7 +40,9 @@ This repository is a Markdown-first technical knowledge base. MkDocs Material bu
 
 ## Validation
 
-Before considering a documentation change complete:
+Do not automatically install dependencies or run validation, tests, or builds for this repository. Do so only when the user explicitly requests it or the task explicitly specifies it. If validation is not requested, skip it and report that it was not run.
+
+When validation is explicitly requested:
 
 1. Run `pip install -r requirements.txt`.
 2. Run `mkdocs build --strict`.
