@@ -608,24 +608,12 @@ I would avoid using code coverage or code-quality scores as the sole measure of 
 
 I would roll it out in phases rather than introduce every control at once.
 
-1. **Assess the current state**
-
-   Review existing codebases, architecture diagrams, build pipelines, recurring defects, and security gaps.
-2. **Define the engineering standards**
-
-   Agree on mandatory rules, recommended practices, approved technology choices, and exception criteria.
-3. **Build the golden path**
-
-   Provide standard templates, shared libraries, analyzer configurations, and reusable pipeline components.
-4. **Automate enforcement**
-
-   Integrate code analysis, tests, dependency checks, architecture tests, and branch protection into CI/CD.
-5. **Pilot with selected teams**
-
-   Validate the standards on a representative project, measure developer friction, and refine the controls.
-6. **Roll out and continuously improve**
-
-   Extend the approach across projects, monitor compliance, address exceptions, and review standards as technologies and business needs evolve.
+1. **Assess the current state:** Review existing codebases, architecture diagrams, build pipelines, recurring defects, and security gaps.
+2. **Define the engineering standards:** Agree on mandatory rules, recommended practices, approved technology choices, and exception criteria.
+3. **Build the golden path:** Provide standard templates, shared libraries, analyzer configurations, and reusable pipeline components.
+4. **Automate enforcement:** Integrate code analysis, tests, dependency checks, architecture tests, and branch protection into CI/CD.
+5. **Pilot with selected teams:** Validate the standards on a representative project, measure developer friction, and refine the controls.
+6. **Roll out and continuously improve:** Extend the approach across projects, monitor compliance, address exceptions, and review standards as technologies and business needs evolve.
 
 ### 8. Interview-ready answer
 
