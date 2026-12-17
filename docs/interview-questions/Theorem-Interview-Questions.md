@@ -2,67 +2,70 @@
 
 A structured collection of interview questions, technical understanding, suggested answers, and preparation guidance for a Technical Architect interview.
 
+<a id="table-of-contents"></a>
 ## Table of Contents
 
 - [Part 1 – Experience, System Design and Multi-Tenancy](#part-1-experience-system-design-and-multi-tenancy)
-  - [1. Tell me about your current role and responsibilities.](#1-tell-me-about-your-current-role-and-responsibilities)
-  - [2. Do you have experience designing systems?](#2-do-you-have-experience-designing-systems)
-  - [3. Have you worked with multi-tenant applications?](#3-have-you-worked-with-multi-tenant-applications)
-  - [4. Design a multi-tenant React application supporting 1,000+ subdomains and custom domains, using a single Microsoft Entra ID.](#4-design-a-multi-tenant-react-application-supporting-1000-subdomains-and-custom-domains-using-a-single-microsoft-entra-id)
-  - [5. What questions would you ask before designing the authentication architecture?](#5-what-questions-would-you-ask-before-designing-the-authentication-architecture)
-  - [6. Would you expose a static API key in the frontend? How would services communicate?](#6-would-you-expose-a-static-api-key-in-the-frontend-how-would-services-communicate)
-  - [7. Cookies or bearer tokens: how does the frontend communicate with backend APIs?](#7-cookies-or-bearer-tokens-how-does-the-frontend-communicate-with-backend-apis)
-  - [8. Have you integrated Microsoft Entra ID or worked with MSAL?](#8-have-you-integrated-microsoft-entra-id-or-worked-with-msal)
-  - [9. Which areas are you comfortable with: frontend, backend, database, or infrastructure?](#9-which-areas-are-you-comfortable-with-frontend-backend-database-or-infrastructure)
-  - [10. How do you design REST APIs, and what tools do you use?](#10-how-do-you-design-rest-apis-and-what-tools-do-you-use)
-  - [11. How do you handle two users updating the same resource simultaneously?](#11-how-do-you-handle-two-users-updating-the-same-resource-simultaneously)
-  - [12. How would you return a concurrency failure? Exception or HTTP status code?](#12-how-would-you-return-a-concurrency-failure-exception-or-http-status-code)
-  - [13. Where would you maintain the version number: request payload or HTTP headers?](#13-where-would-you-maintain-the-version-number-request-payload-or-http-headers)
+    - [1. Tell me about your current role and responsibilities.](#1-tell-me-about-your-current-role-and-responsibilities)
+    - [2. Do you have experience designing systems?](#2-do-you-have-experience-designing-systems)
+    - [3. Have you worked with multi-tenant applications?](#3-have-you-worked-with-multi-tenant-applications)
+    - [4. Design a multi-tenant React application supporting 1,000+ subdomains and custom domains, using a single Microsoft Entra ID.](#4-design-a-multi-tenant-react-application-supporting-1000-subdomains-and-custom-domains-using-a-single-microsoft-entra-id)
+    - [5. What questions would you ask before designing the authentication architecture?](#5-what-questions-would-you-ask-before-designing-the-authentication-architecture)
+    - [6. Would you expose a static API key in the frontend? How would services communicate?](#6-would-you-expose-a-static-api-key-in-the-frontend-how-would-services-communicate)
+    - [7. Cookies or bearer tokens: how does the frontend communicate with backend APIs?](#7-cookies-or-bearer-tokens-how-does-the-frontend-communicate-with-backend-apis)
+    - [8. Have you integrated Microsoft Entra ID or worked with MSAL?](#8-have-you-integrated-microsoft-entra-id-or-worked-with-msal)
+    - [9. Which areas are you comfortable with: frontend, backend, database, or infrastructure?](#9-which-areas-are-you-comfortable-with-frontend-backend-database-or-infrastructure)
+    - [10. How do you design REST APIs, and what tools do you use?](#10-how-do-you-design-rest-apis-and-what-tools-do-you-use)
+    - [11. How do you handle two users updating the same resource simultaneously?](#11-how-do-you-handle-two-users-updating-the-same-resource-simultaneously)
+    - [12. How would you return a concurrency failure? Exception or HTTP status code?](#12-how-would-you-return-a-concurrency-failure-exception-or-http-status-code)
+    - [13. Where would you maintain the version number: request payload or HTTP headers?](#13-where-would-you-maintain-the-version-number-request-payload-or-http-headers)
 - [Part 2 – C#, Clean Architecture and Testing](#part-2-c-clean-architecture-and-testing)
-  - [14. Why do we need interfaces in C#?](#14-why-do-we-need-interfaces-in-c)
-  - [15. Give an example of how you used interfaces in your projects.](#15-give-an-example-of-how-you-used-interfaces-in-your-projects)
-  - [16. Do you use interfaces for repositories, or do you use concrete classes?](#16-do-you-use-interfaces-for-repositories-or-do-you-use-concrete-classes)
-  - [17. How do you write unit tests? What do you test for?](#17-how-do-you-write-unit-tests-what-do-you-test-for)
-  - [18. What is an example of an architectural test?](#18-what-is-an-example-of-an-architectural-test)
-  - [19. In Clean Architecture, where should abstractions or interfaces be defined?](#19-in-clean-architecture-where-should-abstractions-or-interfaces-be-defined)
-  - [20. Should application or domain services depend on infrastructure models?](#20-should-application-or-domain-services-depend-on-infrastructure-models)
-  - [21. How do infrastructure models get translated into service models and API responses?](#21-how-do-infrastructure-models-get-translated-into-service-models-and-api-responses)
-  - [22. What is the difference between mocking and architectural testing?](#22-what-is-the-difference-between-mocking-and-architectural-testing)
+    - [14. Why do we need interfaces in C#?](#14-why-do-we-need-interfaces-in-c)
+    - [15. Give an example of how you used interfaces in your projects.](#15-give-an-example-of-how-you-used-interfaces-in-your-projects)
+    - [16. Do you use interfaces for repositories, or do you use concrete classes?](#16-do-you-use-interfaces-for-repositories-or-do-you-use-concrete-classes)
+    - [17. How do you write unit tests? What do you test for?](#17-how-do-you-write-unit-tests-what-do-you-test-for)
+    - [18. What is an example of an architectural test?](#18-what-is-an-example-of-an-architectural-test)
+    - [19. In Clean Architecture, where should abstractions or interfaces be defined?](#19-in-clean-architecture-where-should-abstractions-or-interfaces-be-defined)
+    - [20. Should application or domain services depend on infrastructure models?](#20-should-application-or-domain-services-depend-on-infrastructure-models)
+    - [21. How do infrastructure models get translated into service models and API responses?](#21-how-do-infrastructure-models-get-translated-into-service-models-and-api-responses)
+    - [22. What is the difference between mocking and architectural testing?](#22-what-is-the-difference-between-mocking-and-architectural-testing)
 - [Part 3 – Azure, Data Engineering and Distributed Systems](#part-3-azure-data-engineering-and-distributed-systems)
-  - [23. Which Azure services have you worked with?](#23-which-azure-services-have-you-worked-with)
-  - [24. Have you worked with Azure Function Apps? What did you use them for?](#24-have-you-worked-with-azure-function-apps-what-did-you-use-them-for)
-  - [25. Have you worked with ETL pipelines?](#25-have-you-worked-with-etl-pipelines)
-  - [26. How do you solve the dual-write problem when updating a database and publishing an event?](#26-how-do-you-solve-the-dual-write-problem-when-updating-a-database-and-publishing-an-event)
-  - [27. What is the difference between an entity and an aggregate in DDD?](#27-what-is-the-difference-between-an-entity-and-an-aggregate-in-ddd)
-  - [28. What are value objects? Why do we use them?](#28-what-are-value-objects-why-do-we-use-them)
-  - [29. Is an integer a value object? What is a value type in C#?](#29-is-an-integer-a-value-object-what-is-a-value-type-in-c)
-  - [30. How do you decide where to draw microservice boundaries?](#30-how-do-you-decide-where-to-draw-microservice-boundaries)
-  - [31. What is the difference between loose coupling and temporal coupling?](#31-what-is-the-difference-between-loose-coupling-and-temporal-coupling)
-  - [32. Have you worked with functional programming or functional design patterns?](#32-have-you-worked-with-functional-programming-or-functional-design-patterns)
+    - [23. Which Azure services have you worked with?](#23-which-azure-services-have-you-worked-with)
+    - [24. Have you worked with Azure Function Apps? What did you use them for?](#24-have-you-worked-with-azure-function-apps-what-did-you-use-them-for)
+    - [25. Have you worked with ETL pipelines?](#25-have-you-worked-with-etl-pipelines)
+    - [26. How do you solve the dual-write problem when updating a database and publishing an event?](#26-how-do-you-solve-the-dual-write-problem-when-updating-a-database-and-publishing-an-event)
+    - [27. What is the difference between an entity and an aggregate in DDD?](#27-what-is-the-difference-between-an-entity-and-an-aggregate-in-ddd)
+    - [28. What are value objects? Why do we use them?](#28-what-are-value-objects-why-do-we-use-them)
+    - [29. Is an integer a value object? What is a value type in C#?](#29-is-an-integer-a-value-object-what-is-a-value-type-in-c)
+    - [30. How do you decide where to draw microservice boundaries?](#30-how-do-you-decide-where-to-draw-microservice-boundaries)
+    - [31. What is the difference between loose coupling and temporal coupling?](#31-what-is-the-difference-between-loose-coupling-and-temporal-coupling)
+    - [32. Have you worked with functional programming or functional design patterns?](#32-have-you-worked-with-functional-programming-or-functional-design-patterns)
 - [Part 4 – Technical Leadership, AI and Career Questions](#part-4-technical-leadership-ai-and-career-questions)
-  - [33. How would you handle a junior developer disagreeing with your pull request?](#33-how-would-you-handle-a-junior-developer-disagreeing-with-your-pull-request)
-  - [34. Why are you looking for a change?](#34-why-are-you-looking-for-a-change)
-  - [35. Have you used AI tools or AI agents in actual projects?](#35-have-you-used-ai-tools-or-ai-agents-in-actual-projects)
-  - [36. How did you review AI-generated code?](#36-how-did-you-review-ai-generated-code)
-  - [37. How many lines of code did the agents generate? Was manual QA feasible?](#37-how-many-lines-of-code-did-the-agents-generate-was-manual-qa-feasible)
-  - [38. Was human review only high-level, or did developers deeply inspect every generated line?](#38-was-human-review-only-high-level-or-did-developers-deeply-inspect-every-generated-line)
-  - [39. What was your individual contribution to the AI agent initiative?](#39-what-was-your-individual-contribution-to-the-ai-agent-initiative)
-  - [40. How do you create or improve skills for AI agents?](#40-how-do-you-create-or-improve-skills-for-ai-agents)
-  - [41. Who designed and configured the AI agents?](#41-who-designed-and-configured-the-ai-agents)
-  - [42. Are you comfortable relocating to Mysore and working in a hybrid model?](#42-are-you-comfortable-relocating-to-mysore-and-working-in-a-hybrid-model)
-  - [43. What is your current compensation and expected compensation?](#43-what-is-your-current-compensation-and-expected-compensation)
-  - [44. What questions would you ask the interviewers about the company and role?](#44-what-questions-would-you-ask-the-interviewers-about-the-company-and-role)
+    - [33. How would you handle a junior developer disagreeing with your pull request?](#33-how-would-you-handle-a-junior-developer-disagreeing-with-your-pull-request)
+    - [34. Why are you looking for a change?](#34-why-are-you-looking-for-a-change)
+    - [35. Have you used AI tools or AI agents in actual projects?](#35-have-you-used-ai-tools-or-ai-agents-in-actual-projects)
+    - [36. How did you review AI-generated code?](#36-how-did-you-review-ai-generated-code)
+    - [37. How many lines of code did the agents generate? Was manual QA feasible?](#37-how-many-lines-of-code-did-the-agents-generate-was-manual-qa-feasible)
+    - [38. Was human review only high-level, or did developers deeply inspect every generated line?](#38-was-human-review-only-high-level-or-did-developers-deeply-inspect-every-generated-line)
+    - [39. What was your individual contribution to the AI agent initiative?](#39-what-was-your-individual-contribution-to-the-ai-agent-initiative)
+    - [40. How do you create or improve skills for AI agents?](#40-how-do-you-create-or-improve-skills-for-ai-agents)
+    - [41. Who designed and configured the AI agents?](#41-who-designed-and-configured-the-ai-agents)
+    - [42. Are you comfortable relocating to Mysore and working in a hybrid model?](#42-are-you-comfortable-relocating-to-mysore-and-working-in-a-hybrid-model)
+    - [43. What is your current compensation and expected compensation?](#43-what-is-your-current-compensation-and-expected-compensation)
+    - [44. What questions would you ask the interviewers about the company and role?](#44-what-questions-would-you-ask-the-interviewers-about-the-company-and-role)
 - [What I would particularly focus on before your next Technical Architect interview](#what-i-would-particularly-focus-on-before-your-next-technical-architect-interview)
-  - [1. Domain-Driven Design](#1-domain-driven-design)
-  - [2. Clean Architecture](#2-clean-architecture)
-  - [3. Distributed Systems](#3-distributed-systems)
-  - [4. Identity and Security](#4-identity-and-security)
-  - [5. Architecture and Technical Leadership](#5-architecture-and-technical-leadership)
+    - [1. Domain-Driven Design](#1-domain-driven-design)
+    - [2. Clean Architecture](#2-clean-architecture)
+    - [3. Distributed Systems](#3-distributed-systems)
+    - [4. Identity and Security](#4-identity-and-security)
+    - [5. Architecture and Technical Leadership](#5-architecture-and-technical-leadership)
 - [My assessment of your interview](#my-assessment-of-your-interview)
 - [Recommendation](#recommendation)
 
+<a id="part-1-experience-system-design-and-multi-tenancy"></a>
 ## Part 1 – Experience, System Design and Multi-Tenancy
 
+<a id="1-tell-me-about-your-current-role-and-responsibilities"></a>
 ### 1. Tell me about your current role and responsibilities.
 
 **How to approach it**
@@ -86,6 +89,7 @@ You should also make it clear that you remain hands-on. You estimated that five 
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="2-do-you-have-experience-designing-systems"></a>
 ### 2. Do you have experience designing systems?
 
 **Technical understanding**
@@ -118,6 +122,7 @@ Be prepared to explain the actual retry, monitoring, and failure-handling mechan
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="3-have-you-worked-with-multi-tenant-applications"></a>
 ### 3. Have you worked with multi-tenant applications?
 
 **Technical understanding**
@@ -146,6 +151,7 @@ For example, every request should establish a trusted tenant context. That conte
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="4-design-a-multi-tenant-react-application-supporting-1000-subdomains-and-custom-domains-using-a-single-microsoft-entra-id"></a>
 ### 4. Design a multi-tenant React application supporting 1,000+ subdomains and custom domains, using a single Microsoft Entra ID.
 
 **Technical understanding**
@@ -254,6 +260,7 @@ You have real multi-tenant experience at AgData, and you have worked with an Ang
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="5-what-questions-would-you-ask-before-designing-the-authentication-architecture"></a>
 ### 5. What questions would you ask before designing the authentication architecture?
 
 **Technical understanding**
@@ -284,6 +291,7 @@ This demonstrates that you think about security, usability, scalability, and ope
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="6-would-you-expose-a-static-api-key-in-the-frontend-how-would-services-communicate"></a>
 ### 6. Would you expose a static API key in the frontend? How would services communicate?
 
 **Technical understanding**
@@ -311,6 +319,7 @@ API keys can still be useful for identifying or restricting clients in some scen
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="7-cookies-or-bearer-tokens-how-does-the-frontend-communicate-with-backend-apis"></a>
 ### 7. Cookies or bearer tokens: how does the frontend communicate with backend APIs?
 
 **Technical understanding**
@@ -350,6 +359,7 @@ Your Data Hub Portal used JWT-based authentication. Explain the flow you actuall
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="8-have-you-integrated-microsoft-entra-id-or-worked-with-msal"></a>
 ### 8. Have you integrated Microsoft Entra ID or worked with MSAL?
 
 **Technical understanding**
@@ -381,6 +391,7 @@ Remember the distinction:
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="9-which-areas-are-you-comfortable-with-frontend-backend-database-or-infrastructure"></a>
 ### 9. Which areas are you comfortable with: frontend, backend, database, or infrastructure?
 
 **Technical understanding**
@@ -408,6 +419,7 @@ You also had a dedicated DevOps team, so be transparent that you were not the pr
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="10-how-do-you-design-rest-apis-and-what-tools-do-you-use"></a>
 ### 10. How do you design REST APIs, and what tools do you use?
 
 **Technical understanding**
@@ -451,6 +463,7 @@ This is a good example of reducing manual client-server contract duplication.
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="11-how-do-you-handle-two-users-updating-the-same-resource-simultaneously"></a>
 ### 11. How do you handle two users updating the same resource simultaneously?
 
 **Technical understanding**
@@ -484,6 +497,7 @@ A strong architectural answer also mentions that the comparison and update must 
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="12-how-would-you-return-a-concurrency-failure-exception-or-http-status-code"></a>
 ### 12. How would you return a concurrency failure? Exception or HTTP status code?
 
 **Technical understanding**
@@ -517,6 +531,7 @@ An exception may be used internally to propagate the conflict through the applic
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="13-where-would-you-maintain-the-version-number-request-payload-or-http-headers"></a>
 ### 13. Where would you maintain the version number: request payload or HTTP headers?
 
 **Technical understanding**
@@ -549,8 +564,10 @@ At AgData, you used a version number associated with the resource and sent it al
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="part-2-c-clean-architecture-and-testing"></a>
 ## Part 2 – C#, Clean Architecture and Testing
 
+<a id="14-why-do-we-need-interfaces-in-c"></a>
 ### 14. Why do we need interfaces in C#?
 
 **Technical understanding**
@@ -592,6 +609,7 @@ However, do not introduce interfaces mechanically for every class. An interface 
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="15-give-an-example-of-how-you-used-interfaces-in-your-projects"></a>
 ### 15. Give an example of how you used interfaces in your projects.
 
 **Technical understanding**
@@ -618,6 +636,7 @@ You can also mention dependency injection in your .NET services, where interface
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="16-do-you-use-interfaces-for-repositories-or-do-you-use-concrete-classes"></a>
 ### 16. Do you use interfaces for repositories, or do you use concrete classes?
 
 **Technical understanding**
@@ -646,6 +665,7 @@ Be aware that not every application needs a repository abstraction. If the abstr
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="17-how-do-you-write-unit-tests-what-do-you-test-for"></a>
 ### 17. How do you write unit tests? What do you test for?
 
 **Technical understanding**
@@ -683,6 +703,7 @@ A useful distinction: unit tests verify behaviour, integration tests verify that
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="18-what-is-an-example-of-an-architectural-test"></a>
 ### 18. What is an example of an architectural test?
 
 **Technical understanding**
@@ -723,6 +744,7 @@ Do not confuse this with mocking. Mocking replaces dependencies during behaviour
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="19-in-clean-architecture-where-should-abstractions-or-interfaces-be-defined"></a>
 ### 19. In Clean Architecture, where should abstractions or interfaces be defined?
 
 **Technical understanding**
@@ -772,6 +794,7 @@ One nuance: interfaces representing domain capabilities or domain services may b
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="20-should-application-or-domain-services-depend-on-infrastructure-models"></a>
 ### 20. Should application or domain services depend on infrastructure models?
 
 **Technical understanding**
@@ -812,6 +835,7 @@ This separation prevents database-specific concerns from leaking into the busine
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="21-how-do-infrastructure-models-get-translated-into-service-models-and-api-responses"></a>
 ### 21. How do infrastructure models get translated into service models and API responses?
 
 **Technical understanding**
@@ -862,6 +886,7 @@ AutoMapper or explicit mapping functions can help with this translation, dependi
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="22-what-is-the-difference-between-mocking-and-architectural-testing"></a>
 ### 22. What is the difference between mocking and architectural testing?
 
 **Technical understanding**
@@ -888,8 +913,10 @@ These tests solve different problems and are complementary.
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="part-3-azure-data-engineering-and-distributed-systems"></a>
 ## Part 3 – Azure, Data Engineering and Distributed Systems
 
+<a id="23-which-azure-services-have-you-worked-with"></a>
 ### 23. Which Azure services have you worked with?
 
 **Technical understanding**
@@ -927,6 +954,7 @@ An architect should also understand how services fit together, including identit
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="24-have-you-worked-with-azure-function-apps-what-did-you-use-them-for"></a>
 ### 24. Have you worked with Azure Function Apps? What did you use them for?
 
 **Technical understanding**
@@ -963,6 +991,7 @@ A useful architectural consideration is whether a workload is truly event-driven
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="25-have-you-worked-with-etl-pipelines"></a>
 ### 25. Have you worked with ETL pipelines?
 
 **Technical understanding**
@@ -998,6 +1027,7 @@ An architect should additionally think about:
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="26-how-do-you-solve-the-dual-write-problem-when-updating-a-database-and-publishing-an-event"></a>
 ### 26. How do you solve the dual-write problem when updating a database and publishing an event?
 
 **Technical understanding**
@@ -1058,6 +1088,7 @@ Don't claim it guarantees atomicity unless the database update and event record 
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="27-what-is-the-difference-between-an-entity-and-an-aggregate-in-ddd"></a>
 ### 27. What is the difference between an entity and an aggregate in DDD?
 
 **Technical understanding**
@@ -1115,6 +1146,7 @@ For example, if a Party must always have a valid primary identifier, the Party a
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="28-what-are-value-objects-why-do-we-use-them"></a>
 ### 28. What are value objects? Why do we use them?
 
 **Technical understanding**
@@ -1164,6 +1196,7 @@ In C#, value objects are often implemented as immutable classes or records. They
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="29-is-an-integer-a-value-object-what-is-a-value-type-in-c"></a>
 ### 29. Is an integer a value object? What is a value type in C#?
 
 **Technical understanding**
@@ -1211,6 +1244,7 @@ Also, avoid saying that all value types are always stored on the stack. The runt
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="30-how-do-you-decide-where-to-draw-microservice-boundaries"></a>
 ### 30. How do you decide where to draw microservice boundaries?
 
 **Technical understanding**
@@ -1261,6 +1295,7 @@ A business capability does not automatically need a separate microservice. Somet
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="31-what-is-the-difference-between-loose-coupling-and-temporal-coupling"></a>
 ### 31. What is the difference between loose coupling and temporal coupling?
 
 **Technical understanding**
@@ -1294,6 +1329,7 @@ This reduces temporal coupling, although it introduces eventual consistency and 
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="32-have-you-worked-with-functional-programming-or-functional-design-patterns"></a>
 ### 32. Have you worked with functional programming or functional design patterns?
 
 **Technical understanding**
@@ -1337,8 +1373,10 @@ Do not claim extensive functional-programming experience if you haven't applied 
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="part-4-technical-leadership-ai-and-career-questions"></a>
 ## Part 4 – Technical Leadership, AI and Career Questions
 
+<a id="33-how-would-you-handle-a-junior-developer-disagreeing-with-your-pull-request"></a>
 ### 33. How would you handle a junior developer disagreeing with your pull request?
 
 **Technical understanding**
@@ -1373,6 +1411,7 @@ If the disagreement is significant, discuss it directly and document the decisio
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="34-why-are-you-looking-for-a-change"></a>
 ### 34. Why are you looking for a change?
 
 **Technical understanding**
@@ -1396,6 +1435,7 @@ Now you want to work on broader architectural responsibilities and more challeng
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="35-have-you-used-ai-tools-or-ai-agents-in-actual-projects"></a>
 ### 35. Have you used AI tools or AI agents in actual projects?
 
 **Technical understanding**
@@ -1428,6 +1468,7 @@ This shows that you understand AI-assisted development as an engineering workflo
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="36-how-did-you-review-ai-generated-code"></a>
 ### 36. How did you review AI-generated code?
 
 **Technical understanding**
@@ -1482,6 +1523,7 @@ Your agent workflow had a reviewer agent and CI/CD review support, but human rev
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="37-how-many-lines-of-code-did-the-agents-generate-was-manual-qa-feasible"></a>
 ### 37. How many lines of code did the agents generate? Was manual QA feasible?
 
 **Technical understanding**
@@ -1513,6 +1555,7 @@ You should never suggest that the reviewer can skip important code simply becaus
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="38-was-human-review-only-high-level-or-did-developers-deeply-inspect-every-generated-line"></a>
 ### 38. Was human review only high-level, or did developers deeply inspect every generated line?
 
 **Technical understanding**
@@ -1545,6 +1588,7 @@ The correct message is that review should be risk-based, not blindly reduced.
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="39-what-was-your-individual-contribution-to-the-ai-agent-initiative"></a>
 ### 39. What was your individual contribution to the AI agent initiative?
 
 **Technical understanding**
@@ -1572,6 +1616,7 @@ Do not claim that you designed the entire agent architecture if that was not you
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="40-how-do-you-create-or-improve-skills-for-ai-agents"></a>
 ### 40. How do you create or improve skills for AI agents?
 
 **Technical understanding**
@@ -1611,6 +1656,7 @@ Skills should be tested against real tasks. If an agent repeatedly makes the sam
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="41-who-designed-and-configured-the-ai-agents"></a>
 ### 41. Who designed and configured the AI agents?
 
 **Technical understanding**
@@ -1628,6 +1674,7 @@ You should clearly acknowledge the architect's contribution while highlighting y
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="42-are-you-comfortable-relocating-to-mysore-and-working-in-a-hybrid-model"></a>
 ### 42. Are you comfortable relocating to Mysore and working in a hybrid model?
 
 **Technical understanding**
@@ -1647,6 +1694,7 @@ Keep the response positive and professional.
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="43-what-is-your-current-compensation-and-expected-compensation"></a>
 ### 43. What is your current compensation and expected compensation?
 
 **Technical understanding**
@@ -1670,6 +1718,7 @@ If these figures are still current, explain the relocation consideration separat
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="44-what-questions-would-you-ask-the-interviewers-about-the-company-and-role"></a>
 ### 44. What questions would you ask the interviewers about the company and role?
 
 **Technical understanding**
@@ -1696,10 +1745,12 @@ These questions demonstrate that you are evaluating the role as a long-term tech
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="what-i-would-particularly-focus-on-before-your-next-technical-architect-interview"></a>
 ## What I would particularly focus on before your next Technical Architect interview
 
 Looking at the questions in this interview, five areas where strengthening your conceptual understanding will make a noticeable difference are:
 
+<a id="1-domain-driven-design"></a>
 ### 1. Domain-Driven Design
 
 **High priority**
@@ -1709,6 +1760,7 @@ Focus on entities, aggregates, aggregate roots, value objects, bounded contexts,
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="2-clean-architecture"></a>
 ### 2. Clean Architecture
 
 **High priority**
@@ -1718,6 +1770,7 @@ Understand dependency inversion, ownership of abstractions, persistence models v
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="3-distributed-systems"></a>
 ### 3. Distributed Systems
 
 **High priority**
@@ -1727,6 +1780,7 @@ Understand the transactional outbox, idempotency, eventual consistency, retries,
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="4-identity-and-security"></a>
 ### 4. Identity and Security
 
 **Important**
@@ -1736,6 +1790,7 @@ Study OAuth 2.0, OpenID Connect, Entra External ID, MSAL, PKCE, JWT validation, 
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="5-architecture-and-technical-leadership"></a>
 ### 5. Architecture and Technical Leadership
 
 **Important**
@@ -1744,6 +1799,7 @@ Practise requirement clarification, architectural trade-offs, design reviews, te
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="my-assessment-of-your-interview"></a>
 ## My assessment of your interview
 
 Your experience is already relevant to a Technical Architect position. You have several strong real-world examples:
@@ -1768,6 +1824,7 @@ That is the difference between presenting yourself as an experienced senior deve
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
+<a id="recommendation"></a>
 ## Recommendation
 
 Use these answers as a study guide first, not as scripts to memorize. Practise explaining each technical concept in your own words, using your AgData examples. That will help you handle follow-up questions rather than just the original question.
