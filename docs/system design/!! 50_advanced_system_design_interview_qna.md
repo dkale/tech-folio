@@ -2,7 +2,7 @@
 
 Source article: https://www.designgurus.io/blog/50-advanced-system-design-interview-questions
 
-This guide is a study-ready rewrite of the questions from the source, with expanded, interview-focused answers and practical trade-off notes.
+<span style="color: red;">This guide is a study-ready rewrite of the questions from the source, with expanded, interview-focused answers and practical trade-off notes.</span>
 
 ## Table of Contents
 

@@ -1,5 +1,31 @@
 # Backpressure and Throttling When a Microservice Sends Messages to Service Bus
 
+<a id="table-of-contents"></a>
+## Table of Contents
+
+- [Question](#question)
+- [1. The basic situation](#1-the-basic-situation)
+- [2. Service Bus doesn't normally automatically tell the producer that the consumer is overloaded](#2-service-bus-doesnt-normally-automatically-tell-the-producer-that-the-consumer-is-overloaded)
+- [3. Approach 1 — Producer checks queue depth](#3-approach-1-producer-checks-queue-depth)
+- [4. Approach 2 — Limit producer concurrency](#4-approach-2-limit-producer-concurrency)
+- [5. Approach 3 — Use a bounded internal queue](#5-approach-3-use-a-bounded-internal-queue)
+    - [Important caveat](#important-caveat)
+- [6. But should the producer always slow down when the queue grows?](#6-but-should-the-producer-always-slow-down-when-the-queue-grows)
+- [7. Approach 4 — Autoscale consumers](#7-approach-4-autoscale-consumers)
+- [8. What if the producer itself cannot slow down?](#8-what-if-the-producer-itself-cannot-slow-down)
+    - [Option A — Block](#option-a-block)
+    - [Option B — Buffer](#option-b-buffer)
+    - [Option C — Reject or defer](#option-c-reject-or-defer)
+    - [Option D — Persist locally](#option-d-persist-locally)
+- [9. Service Bus throttling is another form of backpressure](#9-service-bus-throttling-is-another-form-of-backpressure)
+- [10. A production-grade architecture](#10-a-production-grade-architecture)
+    - [Producer side](#producer-side)
+    - [Service Bus](#service-bus)
+    - [Consumer side](#consumer-side)
+- [11. The complete backpressure feedback loop](#11-the-complete-backpressure-feedback-loop)
+- [12. The architectural principle to remember](#12-the-architectural-principle-to-remember)
+
+<a id="question"></a>
 ## Question
 
 How can a microservice sending messages to a Service Bus throttle the dispatch?
@@ -8,6 +34,7 @@ If the messages in the queue are piling up, shouldn't we lower the rate of these
 
 ---
 
+<a id="1-the-basic-situation"></a>
 ## 1. The basic situation
 
 Imagine:
@@ -44,8 +71,11 @@ The key question is: **how does the producer know that it should slow down?**
 
 This is essentially **backpressure**.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="2-service-bus-doesnt-normally-automatically-tell-the-producer-that-the-consumer-is-overloaded"></a>
 ## 2. Service Bus doesn't normally automatically tell the producer that the consumer is overloaded
 
 This is where messaging systems differ from synchronous HTTP.
@@ -66,8 +96,11 @@ Instead, the producer needs a **feedback mechanism**.
 
 There are several ways to implement this.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="3-approach-1-producer-checks-queue-depth"></a>
 ## 3. Approach 1 — Producer checks queue depth
 
 The producer can periodically check queue metrics:
@@ -101,8 +134,11 @@ However, it is generally undesirable to make every producer message depend on a 
 
 A better approach is usually to use metrics periodically and maintain a local throttling state.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="4-approach-2-limit-producer-concurrency"></a>
 ## 4. Approach 2 — Limit producer concurrency
 
 This is often more useful.
@@ -148,8 +184,11 @@ finally
 
 This doesn't directly look at queue depth. It controls how aggressively your service sends.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="5-approach-3-use-a-bounded-internal-queue"></a>
 ## 5. Approach 3 — Use a bounded internal queue
 
 One of the strongest patterns for a high-throughput producer is:
@@ -200,12 +239,16 @@ That's **real backpressure**.
 
 You have effectively transferred the pressure all the way back to the source.
 
+<a id="important-caveat"></a>
 ### Important caveat
 
 An in-memory queue is not durable. If losing buffered messages during a process crash is unacceptable, use a durable mechanism instead of relying only on in-memory buffering.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="6-but-should-the-producer-always-slow-down-when-the-queue-grows"></a>
 ## 6. But should the producer always slow down when the queue grows?
 
 Not necessarily.
@@ -235,8 +278,11 @@ Then the queue becomes unbounded and message latency keeps increasing.
 
 So queue depth alone is not enough. **Queue growth rate and message age are also important signals.**
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="7-approach-4-autoscale-consumers"></a>
 ## 7. Approach 4 — Autoscale consumers
 
 Instead of immediately throttling the producer, increase consumer capacity.
@@ -279,8 +325,11 @@ The queue drains.
 
 This is why **queue depth and message age are often used as autoscaling signals**.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="8-what-if-the-producer-itself-cannot-slow-down"></a>
 ## 8. What if the producer itself cannot slow down?
 
 Suppose:
@@ -293,6 +342,7 @@ If Service Bus becomes overloaded, your microservice needs somewhere to put inco
 
 There are several choices.
 
+<a id="option-a-block"></a>
 ### Option A — Block
 
 ```text
@@ -305,6 +355,7 @@ WAIT
 
 This works when the upstream system supports backpressure.
 
+<a id="option-b-buffer"></a>
 ### Option B — Buffer
 
 ```text
@@ -319,6 +370,7 @@ Service Bus
 
 This works well when short bursts are expected.
 
+<a id="option-c-reject-or-defer"></a>
 ### Option C — Reject or defer
 
 For an HTTP upstream, for example:
@@ -330,6 +382,7 @@ Retry-After
 
 This requires the upstream system to support retries.
 
+<a id="option-d-persist-locally"></a>
 ### Option D — Persist locally
 
 For stronger durability:
@@ -346,8 +399,11 @@ Service Bus
 
 Now temporary Service Bus problems do not necessarily result in lost work.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="9-service-bus-throttling-is-another-form-of-backpressure"></a>
 ## 9. Service Bus throttling is another form of backpressure
 
 Azure Service Bus can itself throttle clients when service limits are exceeded.
@@ -386,8 +442,11 @@ This is **reactive backpressure**.
 
 It is different from queue-depth-based throttling.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="10-a-production-grade-architecture"></a>
 ## 10. A production-grade architecture
 
 For a serious microservice architecture, combine several mechanisms:
@@ -424,6 +483,7 @@ For a serious microservice architecture, combine several mechanisms:
               Consumer    Consumer    Consumer
 ```
 
+<a id="producer-side"></a>
 ### Producer side
 
 Use:
@@ -434,6 +494,7 @@ Use:
 - retry with exponential backoff + jitter
 - circuit breaker for prolonged failures
 
+<a id="service-bus"></a>
 ### Service Bus
 
 Monitor:
@@ -444,6 +505,7 @@ Monitor:
 - incoming/outgoing message rates
 - throttling/errors
 
+<a id="consumer-side"></a>
 ### Consumer side
 
 Use:
@@ -453,8 +515,11 @@ Use:
 - idempotent processing
 - dead-letter handling
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="11-the-complete-backpressure-feedback-loop"></a>
 ## 11. The complete backpressure feedback loop
 
 The most important principle is:
@@ -483,8 +548,11 @@ Upstream producer is eventually slowed/rejected
 
 That's the complete feedback loop.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="12-the-architectural-principle-to-remember"></a>
 ## 12. The architectural principle to remember
 
 The critical question is:
@@ -523,4 +591,6 @@ You generally want:
 The queue should absorb **temporary bursts**, while autoscaling and throttling handle **sustained imbalance**.
 
 The producer should have a deliberate policy for what happens when the entire pipeline is saturated: wait, buffer, retry, reject, or persist durably.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 

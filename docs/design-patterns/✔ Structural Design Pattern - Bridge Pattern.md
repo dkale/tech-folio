@@ -31,10 +31,6 @@ Redefined Abstraction
 
 This is a class which inherits from the Abstraction class. It extends the interface defined by the Abstraction class.
 
-Redefined Abstraction
-
-This is a class which inherits from the Abstraction class. It extends the interface defined by the Abstraction class.
-
 [↑ Back to Top](#table-of-contents)
 
 ## Bridge Pattern - Example

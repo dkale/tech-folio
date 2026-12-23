@@ -20,4 +20,5 @@ System design guides, architecture notes, and interview preparation.
 - [Observability for Beginners: Logs, Metrics, and Traces](Observability%20for%20Beginners%20-%20Logs%2C%20Metrics%20%26%20Traces%2C%20Finally%20Clear.md)
 - [Report Generation Microservice Architecture](Report_Generation_Microservice_Architecture.md)
 - [Resilience in .NET Microservices](Resilience%20in%20.NET%20Microservices.md)
+- [Strong Consistency and Eventual Consistency](strong-and-eventual-consistency-system-design.md)
 - [Trace vs. Correlation Guide](trace_vs_correlation_guide.md)
