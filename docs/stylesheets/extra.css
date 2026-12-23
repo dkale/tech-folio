@@ -2,3 +2,45 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.mermaid {
+  position: relative;
+}
+
+.mermaid-controls {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 0.125rem 0.5rem #0003;
+}
+
+.mermaid-controls button {
+  min-width: 2rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--md-default-fg-color);
+  cursor: pointer;
+  font: inherit;
+}
+
+.mermaid-controls button:hover {
+  background: var(--md-default-fg-color--lightest);
+}
+
+.mermaid svg[data-pan-zoom-enabled="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.mermaid svg[data-pan-zoom-enabled="true"]:active {
+  cursor: grabbing;
+}

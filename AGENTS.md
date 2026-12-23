@@ -40,7 +40,7 @@ This repository is a Markdown-first technical knowledge base. MkDocs Material bu
 
 ## Validation
 
-Do not automatically install dependencies or run validation, tests, or builds for this repository. Do so only when the user explicitly requests it or the task explicitly specifies it. If validation is not requested, skip it and report that it was not run.
+Do not install dependencies or run validation, tests, or builds by default. A code or documentation change alone is not a request to test or build the repository. Run these steps only when the user explicitly requests validation or the task specifically requires it. Otherwise, skip them and report that validation was not run.
 
 When validation is explicitly requested:
 
@@ -50,3 +50,11 @@ When validation is explicitly requested:
 4. For search-sensitive changes, verify that relevant titles and terms appear in the built search index.
 
 Report every file created or modified and include the validation result.
+
+## Efficient assistance
+
+- Inspect only the files and context needed for the requested change; prefer focused searches and excerpts over broad repository reads.
+- Avoid repeating searches, reads, or checks when existing results are sufficient.
+- Use the smallest relevant validation command when validation is requested; do not run the full suite without a need.
+- Avoid unnecessary agents, generated documentation, abstractions, and unrelated changes.
+- Keep explanations and final responses concise while clearly reporting changes, skipped validation, and any blockers.

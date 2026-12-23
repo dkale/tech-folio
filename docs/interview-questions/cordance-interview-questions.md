@@ -256,33 +256,19 @@ This gives us a way to verify that every acceptance criterion has been addressed
 **My principle: Requirements drive test cases; test cases should not be derived exclusively from the implementation.**
 
 <a id="independent-verification-mechanisms"></a>
-### **3. Use independent verification mechanisms**
+### 3. Use independent verification mechanisms
 
 I would introduce multiple layers of verification.
 
-**AI-assisted development quality gates**
+#### AI-assisted development quality gates
 
-1. **Requirement validation**
-
-   Human reviews business rules, ambiguities, assumptions and acceptance criteria.
-2. **Implementation review**
-
-   AI generates code, but a developer reviews the implementation against the approved requirements and architectural standards.
-3. **Independent test design**
-
-   Tests are designed from requirements, preferably by a separate reviewer or testing process, not simply copied from the implementation.
-4. **Automated quality checks**
-
-   Run unit tests, integration tests, static analysis, security scans and code coverage checks.
-5. **Mutation testing**
-
-   Intentionally introduce defects into the implementation and verify whether the test suite detects them.
-6. **Business acceptance testing**
-
-   Validate actual business scenarios with the product owner or business stakeholder.
-7. **Production validation**
-
-   Use monitoring, logging, metrics and alerts to identify unexpected behaviour after deployment.
+1. **Requirement validation:** Human reviews business rules, ambiguities, assumptions and acceptance criteria.
+2. **Implementation review:** AI generates code, but a developer reviews the implementation against the approved requirements and architectural standards.
+3. **Independent test design:** Tests are designed from requirements, preferably by a separate reviewer or testing process, not simply copied from the implementation.
+4. **Automated quality checks:** Run unit tests, integration tests, static analysis, security scans and code coverage checks.
+5. **Mutation testing:** Intentionally introduce defects into the implementation and verify whether the test suite detects them.
+6. **Business acceptance testing:** Validate actual business scenarios with the product owner or business stakeholder.
+7. **Production validation:** Use monitoring, logging, metrics and alerts to identify unexpected behaviour after deployment.
 
 One particularly interesting technique I would mention in an interview is **mutation testing**.
 

@@ -6,6 +6,7 @@ Interview preparation, technical assessments, and programming exercises.
 - [Architecture Interview Preparation](architecture_interview_preparation.md)
 - [Cordance Interview Questions](cordance-interview-questions.md)
 - [Exceedance .NET Technical Architect Interview Preparation](Xceedance_DotNet_Technical_Architect_Interview.md)
+- [Globant Interview Questions](%23%20Globant%20Interview%20Questions.md)
 - [How to Ensure That Code Is Testable](How-to-ensure-that-the-code-is-testable.md)
 - [How to Prevent Duplicate Entity Creation in Microservices](How-to-prevent-duplicate-entity-creation-in-micro-services-architecture.md)
 - [Interview Questions](Interview-Questions.md)
