@@ -16,6 +16,13 @@
 - [Is an Aggregate based on the Aggregation principle of OOPS?](#is-an-aggregate-based-on-the-aggregation-principle)
     - [1. OOP Aggregation ("Has-a" — Weak Ownership)](#oop-aggregation)
     - [2. OOP Composition ("Part-of" — Strong Ownership)](#oop-composition)
+- [Bounded Context](#bounded-context)
+    - [1. Defining Microservice Boundaries](#1-defining-microservice-boundaries)
+    - [2. Resolving Ambiguous Terminology (Ubiquitous Language)](#2-resolving-ambiguous-terminology-ubiquitous-language)
+    - [3. Structuring Modular Monoliths](#3-structuring-modular-monoliths)
+    - [4. Structuring Event-Driven Architecture](#4-structuring-event-driven-architecture)
+    - [5. Organizing Engineering Teams](#5-organizing-engineering-teams)
+    - [6. Legacy System Modernization (Strangler Fig Pattern)](#6-legacy-system-modernization-strangler-fig-pattern)
 
 <a id="what-is-the-domain-driven-design"></a>
 ## What is the Domain Driven Design?
@@ -139,5 +146,54 @@ They share the same root word, which is a common interview trap, so distinguishi
 **Strong ownership** | **Composition** | Child dies with parent | **One Aggregate** (Aggregate Root + child Entities/Value Objects)
 
 > **Interview soundbite:** *"Despite the name, a DDD Aggregate is closer to OOP Composition than Aggregation. It models a strong transactional and consistency boundary—children inside the aggregate don't have independent lifecycles or repositories and are saved and deleted as a single unit with the root. When two objects have independent lifecycles—true OOP Aggregation—DDD keeps them as separate aggregates linked only by ID."*
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
+<a id="bounded-context"></a>
+## Bounded Context
+
+A **Bounded Context** is a core pattern in **Domain-Driven Design (DDD)** used to define clear logical boundaries where a specific domain model, terminology, and set of business rules apply.
+
+In software system design, it is used to prevent large, complex systems from collapsing into a tangled mess where every part of the business tries to share a single, bloated data model.
+
+<a id="1-defining-microservice-boundaries"></a>
+### 1. Defining Microservice Boundaries
+The most common use of a Bounded Context is determining how to split a system into **microservices**.
+
+*   **The Rule:** Ideally, one Bounded Context maps to one microservice (or a cohesive group of closely related services).
+*   **Why:** It ensures each service owns its own database schema and business logic, allowing teams to deploy and scale services independently without breaking others.
+
+<a id="2-resolving-ambiguous-terminology-ubiquitous-language"></a>
+### 2. Resolving Ambiguous Terminology (Ubiquitous Language)
+In large companies, the same word means completely different things to different departments. A Bounded Context isolates these meanings so code doesn't become riddled with conditional logic (`if/else`) trying to satisfy everyone.
+
+*   **Example (E-Commerce):**
+    *   In the **Sales Context**, a `Product` has a price, description, and promotional discount.
+    *   In the **Inventory/Warehouse Context**, a `Product` is a physical item with weight, dimensions, and a bin location.
+    *   In the **Shipping Context**, it's simply part of a `Package` with a tracking number.
+*   Instead of one massive `Product` class with 100 properties, each context gets its own lean, purpose-built `Product` model.
+
+<a id="3-structuring-modular-monoliths"></a>
+### 3. Structuring Modular Monoliths
+You don't need microservices to use Bounded Contexts. In a **Modular Monolith** (a single deployable unit), Bounded Contexts are used to organize code into strictly separated modules, namespaces, or assemblies (e.g., separate `.NET` class libraries or folders).
+
+*   Each module enforces its own internal rules and communicates with other modules only through well-defined public interfaces or internal domain events, preventing spaghetti code.
+
+<a id="4-structuring-event-driven-architecture"></a>
+### 4. Structuring Event-Driven Architecture
+When services communicate asynchronously via message brokers (like Kafka or Azure Service Bus), Bounded Contexts define the boundaries for **Domain Events** vs. **Integration Events**.
+
+*   Internal events stay strictly inside the context.
+*   When crossing from one Bounded Context to another (e.g., *Order Context* notifying *Billing Context* that an order was placed), the data is translated into a public contract so internal model changes don't break downstream consumers.
+
+<a id="5-organizing-engineering-teams"></a>
+### 5. Organizing Engineering Teams
+Bounded Contexts directly support **Conway’s Law** (which states that system designs mirror the communication structures of the organization).
+
+*   Assigning one engineering team to own one or two specific Bounded Contexts minimizes cross-team coordination, reduces merge conflicts, and gives teams clear ownership over their domain logic.
+
+<a id="6-legacy-system-modernization-strangler-fig-pattern"></a>
+### 6. Legacy System Modernization (Strangler Fig Pattern)
+When migrating away from a legacy system, architects wrap the old system in a Bounded Context and build new features in separate, clean contexts. An **Anti-Corruption Layer (ACL)** translates data between the old and new contexts so the messy legacy data structures never pollute the new architecture.
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
