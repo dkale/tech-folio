@@ -45,6 +45,7 @@
   cursor: grabbing;
 }
 
+.md-typeset ul ol,
 .md-typeset ol ol {
   list-style-type: decimal;
 }
