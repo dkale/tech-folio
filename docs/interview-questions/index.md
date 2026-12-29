@@ -6,6 +6,8 @@ Interview preparation, technical assessments, and programming exercises.
 - [# Cordance Managerial Round Interview Questions](%23%20Cordance%20Managerial%20Round%20Interview%20Questions.md)
 - [# Cordance Technical Round Interview Questions](%23%20Cordance%20Technical%20Round%20Interview%20Questions.md)
 - [# Globant Interview Questions](%23%20Globant%20Interview%20Questions.md)
+- [# Globant Second Round: Interview Preparation](%23%20Globant%20Second%20Round_Interview%20Preparation.md)
+- [# NiCE Technical Architect Interview Questions](%23%20NiCE%20Technical%20Architect%20Interview%20Questions.md)
 - [# Taazaa CTO Interview Preparation](%23%20Taazaa%20CTO%20Interview%20Preparation.md)
 - [# Theorem Architect Interview Questions](%23%20Theorem%20Architect%20Interview%20Questions.md)
 - [# Xceedance Architect Interview](%23%20Xceedance%20Architect%20Interview.md)
