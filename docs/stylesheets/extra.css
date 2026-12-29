@@ -44,3 +44,7 @@
 .mermaid svg[data-pan-zoom-enabled="true"]:active {
   cursor: grabbing;
 }
+
+.md-typeset ol ol {
+  list-style-type: decimal;
+}
