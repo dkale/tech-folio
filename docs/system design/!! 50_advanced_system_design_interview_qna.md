@@ -4,6 +4,7 @@ Source article: https://www.designgurus.io/blog/50-advanced-system-design-interv
 
 <span style="color: red;">This guide is a study-ready rewrite of the questions from the source, with expanded, interview-focused answers and practical trade-off notes.</span>
 
+<a id="table-of-contents"></a>
 ## Table of Contents
 
 1. [Scalability and Performance](#1-scalability-and-performance)
@@ -56,6 +57,8 @@ Without it, queues grow unbounded, latency spikes, and failures cascade.
 Mechanisms include bounded queues, rate limiting, consumer lag thresholds, and drop/shed policies.
 A resilient design defines what to reject early and what to retry safely.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 2. Data Storage and Management
 
 ### 6. SQL vs NoSQL: differences and use cases.
@@ -82,7 +85,15 @@ A common hybrid is strong consistency for writes in core domain, eventual views 
 ### 9. What does ACID mean and why does it matter?
 **Answer:**
 ACID means Atomicity, Consistency, Isolation, and Durability.
-Atomicity prevents partial transactions, consistency preserves invariants, isolation avoids concurrency anomalies, and durability ensures committed data survives crashes.
+
+**Atomicity** prevents partial transactions.
+
+**Consistency** preserves invariants.
+
+**Isolation** avoids concurrency anomalies.
+
+**Durability** ensures committed data survives crashes.
+
 These properties are crucial where business correctness is non-negotiable.
 Designers may reduce isolation level intentionally for performance, but only with clear anomaly awareness.
 
@@ -92,6 +103,8 @@ Partitioning divides data into segments to scale capacity and parallelism.
 Replication copies data across nodes for availability, fault tolerance, and read scaling.
 Partitioning helps you handle more data and writes; replication helps you survive failures and serve reads faster.
 Most large systems use both: partition first for scale, replicate partitions for resilience.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## 3. Reliability and Availability
 
@@ -130,11 +143,53 @@ Active-passive is simpler and easier for strict consistency workloads, but failo
 Choose active-active when uptime and global performance are top priorities.
 Choose active-passive when simplicity and controlled failover are more valuable.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 4. Security and Compliance
 
 ### 16. What is OAuth 2.0 and how does it secure authorization?
 **Answer:**
-OAuth 2.0 enables delegated authorization: users grant scoped access to clients without sharing credentials.
+OAuth 2.0 enables **delegated authorization**: users grant scoped access to clients without sharing credentials.
+In this context:
+
+- **Users** are the resource owners—people who own data or permissions on an authorization server (for example, a Google account holder).
+- **Clients** are applications requesting access on the user's behalf (for example, a calendar app, mobile app, or third-party website).
+- The **authorization server** grants permissions and issues access tokens.
+- The **resource server** is the API hosting the protected data.
+
+For example, a photo-printing app asks you for permission to read your Google Photos. You grant limited access, the app receives a token, and it can access only the permitted photos—without receiving your Google password.
+
+The photo-printing app receives an OAuth **access token** with a limited permission, such as “read Google Photos.”
+
+Google’s Photos API checks this token and only allows the operations included in that permission.
+
+```text
+User grants: read Google Photos
+          ↓
+Google issues: limited access token
+          ↓
+Photo app sends token with its API request
+          ↓
+Google API: "This token can read photos" → allow
+```
+
+The app does **not** receive your Google password or a general key that opens your entire account. It can only access the resources covered by the granted scope.
+
+Why it cannot access unrelated information:
+
+- **You choose the scope:** The consent screen may allow only Google Photos access.
+- **The token contains limited permissions:** Google uses the scope to decide which APIs the app may call.
+- **Google checks every request:** If the app requests Gmail or account settings, Google rejects the request because the token does not grant those permissions.
+- **The app must use your authorization:** Its request is tied to your account and limited by the permissions you approved.
+
+Think of it like a hotel key card:
+
+- The card opens only your hotel room, not the office or another guest’s room.
+- It expires after your stay.
+- The card does not give the holder your hotel account password.
+
+For an app, the access token is that key card. Google is responsible for checking it on every API request.
+
 It separates identity from access delegation through token-based flows.
 Use short-lived access tokens, refresh-token rotation, PKCE for public clients, and scope minimization.
 OAuth is an authorization framework; pair with OpenID Connect when authentication identity claims are needed.
@@ -166,6 +221,8 @@ A firewall enforces network traffic policy by allowing or blocking flows based o
 It reduces attack surface by limiting exposure paths.
 In modern cloud systems, this combines security groups, network ACLs, service mesh policy, and egress controls.
 Firewalls are necessary but not sufficient; they complement identity, encryption, and application-layer security.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## 5. Networking and Communication
 
@@ -204,6 +261,8 @@ It avoids hardcoded endpoints and supports elasticity.
 Patterns include client-side discovery with registries and server-side discovery via load balancers.
 Health checks and fast deregistration are critical to avoid routing to dead instances.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 6. Caching and Content Delivery
 
 ### 26. What is caching and why is it effective?
@@ -240,6 +299,8 @@ For static assets, CDNs cache aggressively with long TTL and versioned asset nam
 For dynamic responses, CDN can use short TTL, signed caching rules, edge logic, and personalized cache keys.
 Dynamic acceleration can still reduce origin hops and handshake overhead.
 The challenge is balancing freshness, personalization, and cache efficiency.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## 7. Search and Recommendation Systems
 
@@ -278,6 +339,8 @@ Mitigations include onboarding preference capture, popularity priors, metadata-b
 Contextual bandits and active learning can accelerate signal collection.
 The trade-off is short-term recommendation precision versus long-term personalization quality.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 8. Real-Time Processing and Event Handling
 
 ### 36. Stream processing vs batch processing.
@@ -315,14 +378,39 @@ In practice, this is achieved via idempotent writes, deduplication keys, transac
 Infrastructure-level exactly-once claims alone are not enough.
 Design around exactly-once outcomes, not just exactly-once delivery semantics.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ## 9. APIs and Integration
 
 ### 41. What is RESTful API design and its core principles?
 **Answer:**
-RESTful design models resources with predictable URLs and standard HTTP verbs.
-It emphasizes stateless requests, cacheability, layered architecture, and clear status codes.
-Well-designed REST APIs include pagination, filtering, idempotency, and consistent error contracts.
-Developer experience improves with good naming, docs, and version policy.
+REST, or Representational State Transfer, is an architectural style for distributed systems that uses resources and standard HTTP semantics.
+
+REST has six architectural constraints:
+
+1. **Client-server** — Separates the user interface concern from the data storage and application concern.
+2. **Stateless** — Each request contains all information needed to process it; the server does not retain request-dependent client session state.
+3. **Cacheable** — Responses explicitly or implicitly indicate whether they may be cached, improving efficiency and scalability.
+4. **Uniform interface** — Resources are identified consistently, and representations, HTTP methods, status codes, and hypermedia follow consistent semantics. This constraint includes:
+    - Resource-based identification
+    - Manipulation of resources through representations
+    - Self-descriptive messages
+    - Hypermedia as the engine of application state (HATEOAS)
+5. **Layered system** — The architecture may contain intermediaries such as proxies or gateways without exposing their presence to the client.
+6. **Code on demand** — Optional. Servers may provide executable code, such as JavaScript, for the client to run.
+
+RESTful APIs should also model resources with predictable URLs and standard HTTP methods such as `GET`, `POST`, `PUT`, `PATCH`, and `DELETE`. For example, `/users` represents a collection, `/users/123` represents one user, and method semantics determine the requested operation.
+
+Additional API engineering practices are important but are not the six core REST constraints:
+
+- Use clear status codes and consistent, machine-readable error contracts.
+- Support filtering, sorting, and pagination for collection resources.
+- Use idempotency keys for operations that must be safely retried.
+- Add authentication and authorization appropriate to the API.
+- Use caching headers and content negotiation.
+- Provide versioning, deprecation policy, documentation, and changelogs.
+
+Developer experience improves with consistent naming, predictable behavior, useful metadata, and stable contracts.
 
 ### 42. REST vs GraphQL.
 **Answer:**
@@ -351,6 +439,8 @@ Rate limiting constrains request volume per client/time window to protect servic
 Common algorithms: token bucket, leaky bucket, fixed window, sliding window.
 Good APIs return transparent limit headers and retry guidance.
 Use per-tenant and global protections to prevent noisy-neighbor impact.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## 10. Advanced Topics
 
@@ -389,6 +479,8 @@ It standardizes operations through declarative desired state and controllers.
 Key capabilities include rolling updates, autoscaling, health probes, secrets/config management, and workload scheduling.
 It improves platform consistency, but requires strong observability and platform engineering practices.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
 ## Interview Tip
@@ -397,3 +489,5 @@ For each answer, follow this structure in live interviews:
 2. Explain trade-offs.
 3. Give one real-world example.
 4. Mention failure modes and mitigation.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>

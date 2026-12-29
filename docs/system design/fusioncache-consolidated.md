@@ -12,6 +12,7 @@ FusionCache is an open-source .NET caching library that provides a hybrid cachin
   - [Multi-Node Backplane Synchronization](#multi-node-backplane-synchronization)
 - [FusionCache and Redis](#fusioncache-and-redis)
   - [Quick Comparison](#quick-comparison)
+- [What Happens with Multiple Service Instances?](#multiple-instance-caching)
 - [Basic C# Usage](#basic-c-usage)
   - [Execution Flow](#execution-flow)
 - [Cache Invalidation and Update Strategies](#cache-invalidation-and-update-strategies)
@@ -104,6 +105,66 @@ This is why the shared RavenDB store wiring contains FusionCache configuration t
 | Scope | Shared across instances | Memory plus distributed cache coordination |
 | Network hop | Usually yes | Memory path has no network hop; distributed path does |
 | Typical use in this workspace | Distributed cache store and backplane | RavenDB document/query caching wrapper |
+
+<a id="multiple-instance-caching"></a>
+## What Happens with Multiple Service Instances?
+
+### Problem Statement
+
+> when a data is requested using fusioncache it will do lookups in the following order:  
+> In-Memory > Redis > DB  
+> I get this. But most of the time there are multiple instances of the same micro-service scaled horizontally. If one instance fetches a data and it needs a lookup in DB, then does fusion cache set the copy of that data in each micro-service node instance's memory. Also Redis is also clustered, I believe. Does that data gets copied to each redis cluster node?  
+> Explain in simple langauge. Use diagram.
+
+### Explanation
+
+Yes, FusionCache checks local memory first, then Redis, then the database. The important detail is that each microservice instance has its **own separate local memory cache**.
+
+```mermaid
+flowchart LR
+    subgraph App["Microservice instances"]
+        subgraph InstanceA["Instance A"]
+            RequestA["Request"]
+            L1A["Local memory (L1)"]
+            RequestA -- "1. Check; miss" --> L1A
+        end
+        subgraph InstanceB["Instance B"]
+            RequestB["Later request"]
+            L1B["Local memory (L1)"]
+            RequestB -- "Check; miss" --> L1B
+        end
+    end
+
+    subgraph Redis["Redis cluster (L2)"]
+        P1["Primary shard 1<br/>contains this key"]
+        R1["Replica of shard 1<br/>(if configured)"]
+        P2["Primary shard 2<br/>other keys"]
+        R2["Replica of shard 2<br/>(if configured)"]
+        P1 -. "replicates its shard" .-> R1
+        P2 -. "replicates its shard" .-> R2
+    end
+
+    DB[("Database")]
+
+    L1A -- "2. Check L2; miss" --> P1
+    P1 -- "3. Cache miss; fall through" --> RequestA
+    RequestA -- "4. Query database" --> DB
+    DB -- "5. Return result" --> RequestA
+    DB -- "Cache write" --> P1
+    RequestA -. "Keep local L1 copy" .-> L1A
+
+    L1B -- "Later: check L2" --> P1
+    P1 -- "L2 hit; return value" --> RequestB
+    RequestB -. "Keep its own L1 copy" .-> L1B
+```
+
+That **doesn’t push a copy into every other instance’s memory**. If a later request reaches Instance B, B checks its own memory, misses, gets the value from Redis, and then keeps a local copy.
+
+So each instance’s memory fills **as that instance needs the data**. The Redis backplane described earlier is mainly for sending cache-change or invalidation notifications—not for copying every cached value into every instance’s memory.
+
+**Redis clustering is separate:** Redis Cluster generally divides keys among primary nodes, so a particular key is stored on the node responsible for its shard. Replicas may hold copies of that shard for availability, but the value is **not necessarily copied to every Redis node**. The exact placement depends on how Redis is configured.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
 ## Basic C# Usage
 

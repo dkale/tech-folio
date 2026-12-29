@@ -1,5 +1,26 @@
 # Elevator System Design Interview Question
 
+## Table of Contents
+
+- [Problem Statement](#problem-statement)
+- [1. Clarify the Requirements](#clarify-the-requirements)
+- [2. Core Entities](#core-entities)
+- [3. Main Classes](#main-classes)
+    - [3.1 Controller vs Scheduler - Responsibilities](#controller-vs-scheduler-responsibilities)
+- [4. Elevator States](#elevator-states)
+- [5. Request Lifecycle](#request-lifecycle)
+- [6. Elevator Allocation Strategy](#elevator-allocation-strategy)
+- [7. Request Queues](#request-queues)
+- [8. Scheduler Flow](#scheduler-flow)
+- [9. Handling New Requests](#handling-new-requests)
+- [10. Edge Cases](#edge-cases)
+- [11. Concurrency](#concurrency)
+- [12. Sample Interfaces](#sample-interfaces)
+- [13. High-Level Architecture](#high-level-architecture)
+- [14. Possible Enhancements](#possible-enhancements)
+- [What Interviewers Evaluate](#what-interviewers-evaluate)
+
+<a id="problem-statement"></a>
 ## Problem Statement
 
 Design an **Elevator Control System** for a multi-story building that
@@ -19,8 +40,11 @@ The system should:
 The focus of this design is on creating a clean, object-oriented
 architecture.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="clarify-the-requirements"></a>
 # 1. Clarify the Requirements
 
 Before designing the solution, ask questions such as:
@@ -35,8 +59,11 @@ Before designing the solution, ask questions such as:
     -   Energy consumption
     -   Fairness
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="core-entities"></a>
 # 2. Core Entities
 
 ``` text
@@ -63,8 +90,11 @@ CabinRequest (inside elevator request)
       └── Timestamp
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="main-classes"></a>
 # 3. Main Classes
 
 ``` text
@@ -102,6 +132,7 @@ Floor
 
 ------------------------------------------------------------------------
 
+<a id="controller-vs-scheduler-responsibilities"></a>
 ## 3.1 Controller vs Scheduler — Responsibilities
 
 These two classes are intentionally separated by the Single
@@ -160,8 +191,11 @@ Swappable algorithm            | No         | Yes
 Handles emergencies            | Yes        | No
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="elevator-states"></a>
 # 4. Elevator States
 
 -   Idle
@@ -172,8 +206,11 @@ Handles emergencies            | Yes        | No
 -   Door Closing
 -   Maintenance
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="request-lifecycle"></a>
 # 5. Request Lifecycle
 
 ``` text
@@ -196,8 +233,11 @@ Passenger boards
 Destination served
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="elevator-allocation-strategy"></a>
 # 6. Elevator Allocation Strategy
 
 Avoid always selecting the nearest elevator.
@@ -278,8 +318,11 @@ per taste (building scenario).
 
 Choose the elevator with the lowest score.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="request-queues"></a>
 # 7. Request Queues
 
 Maintain separate queues for upward and downward movement.
@@ -307,8 +350,11 @@ but add anti-starvation rules for fairness:
 -   Global rebalance: idle elevators can be reassigned to long-wait
       floors.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="scheduler-flow"></a>
 # 8. Scheduler Flow
 
 Use a hybrid efficient scheduling algorithm:
@@ -348,8 +394,11 @@ Time complexity per new hall call:
 Typical dispatch complexity: **O(E + log S)**, where **E** = elevators,
 **S** = stops in the selected elevator queue.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="handling-new-requests"></a>
 # 9. Handling New Requests
 
 If an elevator is already moving in the same direction as a new
@@ -359,8 +408,11 @@ appending it.
 If the new request is in the opposite direction, place it in the
 opposite-direction queue and serve it according to fairness rules.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="edge-cases"></a>
 # 10. Edge Cases
 
 -   Elevator full
@@ -371,8 +423,11 @@ opposite-direction queue and serve it according to fairness rules.
 -   Emergency mode
 -   VIP/reserved elevator mode
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="concurrency"></a>
 # 11. Concurrency
 
 A production system should support concurrent events.
@@ -389,8 +444,11 @@ Individual Elevator Threads
 
 Each elevator processes its own queue independently.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="sample-interfaces"></a>
 # 12. Sample Interfaces
 
 ``` java
@@ -408,8 +466,11 @@ interface Elevator {
 }
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="high-level-architecture"></a>
 # 13. High-Level Architecture
 
 ``` text
@@ -425,8 +486,11 @@ interface Elevator {
  RequestQ   RequestQ   RequestQ
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="possible-enhancements"></a>
 # 14. Possible Enhancements
 
 -   AI-based predictive dispatch
@@ -437,8 +501,11 @@ interface Elevator {
 -   Fault tolerance and automatic reassignment
 -   Monitoring and analytics dashboard
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ------------------------------------------------------------------------
 
+<a id="what-interviewers-evaluate"></a>
 # What Interviewers Evaluate
 
 A strong solution demonstrates:
@@ -451,3 +518,5 @@ A strong solution demonstrates:
 -   Thread safety
 -   Edge-case handling
 -   Ability to discuss trade-offs and future improvements
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>

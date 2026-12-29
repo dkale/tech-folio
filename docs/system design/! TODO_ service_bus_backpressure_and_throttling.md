@@ -225,24 +225,40 @@ For example:
               Service Bus
 ```
 
+The bounded queue is normally an **in-process component owned by the producer application**, often implemented with a bounded `Channel<T>`. The application code that accepts or creates work writes to the channel; producer workers read from it and send messages to Service Bus.
+
 When the internal queue reaches 10,000:
 
 ```text
-Application
+Application caller
      ↓
-Bounded queue FULL
+await enqueue operation
      ↓
-producer must WAIT
+Bounded queue FULL — enqueue waits
 ```
 
-That's **real backpressure**.
+For example, the producer must await an enqueue operation that waits for capacity (such as `ChannelWriter.WriteAsync` with a bounded channel in wait mode). When workers remove items, the write can complete. **If the caller is an HTTP request handler and it awaits that write, the delay propagates to the request and limits how quickly the application accepts more work.**
 
-You have effectively transferred the pressure all the way back to the source.
+**If the caller does not await the enqueue operation—for example, it starts fire-and-forget work or creates unbounded tasks—the pressure does **not** propagate upstream.** In that case, the application needs another explicit policy, such as rejecting or deferring work and asking the caller to retry, or storing it in a durable mechanism. The queue being bounded alone does not guarantee end-to-end backpressure.
+
+This is **real backpressure only when each layer handles the full-queue condition and passes the wait or rejection back to its caller**.
+
+When the caller honors that wait or rejection, pressure can propagate all the way back to the source.
 
 <a id="important-caveat"></a>
 ### Important caveat
 
 An in-memory queue is not durable. If losing buffered messages during a process crash is unacceptable, use a durable mechanism instead of relying only on in-memory buffering.
+
+**Azure Storage Queues** can act as a durable staging queue:
+
+1. The producer writes messages to the storage queue.
+2. A worker retrieves a message, forwards it to Service Bus, and deletes it from Storage Queue only after Service Bus confirms receipt.
+3. If forwarding fails, the message becomes visible again after its visibility timeout and can be retried.
+
+This provides **at-least-once delivery**. If the worker crashes after Service Bus accepts a message but before it deletes the Storage Queue message, it may forward that message again after retry. Make downstream processing idempotent to handle duplicates. Monitor queue depth and message age as well: Storage Queue can absorb bursts, but persistent growth still requires scaling workers or applying backpressure upstream.
+
+If a message must be persisted atomically with a business-data change in a database, use a **transactional outbox** instead. It records the message in the same database transaction as that change, then a background worker forwards it to Service Bus.
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 

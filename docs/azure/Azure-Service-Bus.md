@@ -21,6 +21,7 @@
     - [How can you send and receive messages in Azure Service Bus using .NET?](#how-can-you-send-and-receive-messages-in-azure-service-bus-using-net)
 - [Messaging Patterns and Trade-offs](#messaging-patterns-and-trade-offs)
     - [What are the pros and cons of using Azure Service Bus Topics vs. multiple Queues for pub/sub scenarios?](#what-are-the-pros-and-cons-of-using-azure-service-bus-topics-vs-multiple-queues-for-pubsub-scenarios)
+    - [Does a single topic subscriber behave any differently than a queue?](#does-a-single-topic-subscription-behave-any-differently-than-a-queue)
 - [AgData Microservice Design Considerations](#agdata-microservice-design-considerations)
     - [In our AgData microservice, we have PeekLock receive mode for queues, while ReceiveAndDelete mode for topic subscriptions. Why?](#in-our-agdata-microservice-we-have-peeklock-receive-mode-for-queues-while-receiveanddelete-mode-for-topic-subscriptions-why)
 
@@ -34,43 +35,37 @@
 
 **Message Queues and Topics**
 
-Queues for point-to-point communication.
-
-Topics with Subscriptions for publish/subscribe (pub/sub) patterns.
+- Queues for point-to-point communication.
+- Topics with subscriptions for publish/subscribe (pub/sub) patterns.
 
 **Advanced Messaging Patterns**
 
-Sessions for message grouping and ordered processing.
-
-Message Deferral to postpone processing without losing messages.
-
-Scheduled Messages to delay message delivery to a specified time.
-
-Dead-lettering for handling unprocessable messages.
+- Sessions for message grouping and ordered processing.
+- Message deferral to postpone processing without losing messages.
+- Scheduled messages to delay message delivery to a specified time.
+- Dead-lettering for handling unprocessable messages.
 
 **Reliable Message Delivery**
 
-At-least-once delivery with PeekLock mode to ensure messages aren’t lost.
-
-Duplicate detection using message ID and time window.
+- At-least-once delivery with PeekLock mode to ensure messages aren't lost.
+- Duplicate detection using message ID and time window.
 
 **Security & Access Control**
 
-Role-based access control (RBAC) with Azure AD or Shared Access Signatures (SAS).
-
-Firewall rules, Virtual Network (VNet) integration, and Private Endpoints.
+- Role-based access control (RBAC) with Microsoft Entra ID or shared access signatures (SAS).
+- Firewall rules, Virtual Network (VNet) integration, and private endpoints.
 
 **Auto-forwarding and Chaining**
 
-Automatically forward messages from one queue/topic to another for routing scenarios.
+- Automatically forward messages from one queue or topic to another for routing scenarios.
 
 **Geo-disaster Recovery**
 
-Geo-redundant namespaces for business continuity and disaster recovery.
+- Geo-redundant namespaces for business continuity and disaster recovery.
 
 **Transaction Support**
 
-Atomic operations across multiple queues and topics using Transactions.
+- Atomic operations across multiple queues and topics using transactions.
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 
@@ -280,6 +275,28 @@ await receiver.CompleteMessageAsync(message); // Acknowledge message
 | Best Use | Broadcast to multiple systems with different needs | Simple, independent queue-based processing |
 
 > Tip: Use topics when subscribers have diverse filtering or processing rules. Use queues when consumers are completely isolated.
+
+<a id="does-a-single-topic-subscription-behave-any-differently-than-a-queue"></a>
+### Does a single topic subscriber behave any differently than a queue?
+
+A **single topic subscription behaves similarly to a queue for competing consumers**:
+
+- Each message in the subscription is received and processed by only one consumer.
+- Multiple consumers on that subscription compete for messages.
+- It supports PeekLock, ReceiveAndDelete, sessions, DLQ, retries, and lock renewal.
+- Other subscriptions receive independent copies of the same published message.
+
+The main differences are:
+
+| Aspect | Queue | Topic with one Subscription |
+| --- | --- | --- |
+| Message source | Direct sender | Topic publisher |
+| Routing | One destination | Subscription filters may control delivery |
+| Fan-out | No | Topic can send copies to additional subscriptions |
+| Consumer model | Competing consumers | Competing consumers within the subscription |
+| Message visibility | Queue-level | Subscription-level |
+
+If the system only needs a single subscriber and no future fan-out, a queue is usually simpler. If it may need multiple independent consumers or filtering later, use a topic and subscription.
 
 <div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
 

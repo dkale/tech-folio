@@ -648,6 +648,7 @@ await foreach (var item in channel.Reader.ReadAllAsync(ct))
 ```
 
 **Other approaches:**
+
 - **`SemaphoreSlim`** — limit concurrent operations.
 - **Token-bucket / leaky-bucket** rate limiter.
 - **`IAsyncEnumerable`** — inherently pull-based (consumer controls pace).

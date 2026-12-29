@@ -10,43 +10,45 @@ A useful mental model is:
 
 Microsoft's REST API guidance and OWASP's API Security Top 10 are good foundations for establishing such standards.
 
-## Table of contents
+<a id="table-of-contents"></a>
+## Table of Contents
 
-- [1. Start with the API contract](#1-start-with-the-api-contract)
-- [2. Use OpenAPI as the contract](#2-use-openapi-as-the-contract)
-- [3. Authentication ≠ Authorization](#3-authentication-authorization)
-- [4. Object-level authorization is critical](#4-object-level-authorization-is-critical)
-- [5. Never trust client-supplied data](#5-never-trust-client-supplied-data)
-- [6. Establish a consistent HTTP semantics](#6-establish-a-consistent-http-semantics)
-- [7. Design status codes carefully](#7-design-status-codes-carefully)
-- [8. Standardize errors](#8-standardize-errors)
-- [9. Version your API](#9-version-your-api)
-- [10. Pagination from day one](#10-pagination-from-day-one)
-- [11. Filtering, sorting and searching need guardrails](#11-filtering-sorting-and-searching-need-guardrails)
-- [12. Make operations retry-safe](#12-make-operations-retry-safe)
-- [13. Optimistic concurrency](#13-optimistic-concurrency)
-- [14. Rate limiting](#14-rate-limiting)
-- [15. Protect sensitive business operations](#15-protect-sensitive-business-operations)
-- [16. Secrets and credentials](#16-secrets-and-credentials)
-- [17. TLS everywhere](#17-tls-everywhere)
-- [18. Don't leak implementation details](#18-dont-leak-implementation-details)
-- [19. Observability is part of the API](#19-observability-is-part-of-the-api)
-- [20. Monitor business metrics as well](#20-monitor-business-metrics-as-well)
-- [21. Define SLOs](#21-define-slos)
-- [22. Design for dependency failures](#22-design-for-dependency-failures)
-- [23. Separate synchronous and asynchronous operations](#23-separate-synchronous-and-asynchronous-operations)
-- [24. API Gateway](#24-api-gateway)
-- [25. Don't put business authorization exclusively in the gateway](#25-dont-put-business-authorization-exclusively-in-the-gateway)
-- [26. API documentation](#26-api-documentation)
-- [27. Testing strategy](#27-testing-strategy)
-- [28. CI/CD quality gates](#28-cicd-quality-gates)
-- [29. API lifecycle management](#29-api-lifecycle-management)
-- [30. Enterprise API standards I would establish](#30-enterprise-api-standards-i-would-establish)
-- [31. A production architecture](#31-a-production-architecture)
-- [The most important shift in thinking](#the-most-important-shift-in-thinking)
+1. [Start with the API contract](#1-start-with-the-api-contract)
+2. [Use OpenAPI as the contract](#2-use-openapi-as-the-contract)
+3. [Authentication ≠ Authorization](#3-authentication-authorization)
+4. [Object-level authorization is critical](#4-object-level-authorization-is-critical)
+5. [Never trust client-supplied data](#5-never-trust-client-supplied-data)
+6. [Establish a consistent HTTP semantics](#6-establish-a-consistent-http-semantics)
+7. [Design status codes carefully](#7-design-status-codes-carefully)
+8. [Standardize errors](#8-standardize-errors)
+9. [Version your API](#9-version-your-api)
+10. [Pagination from day one](#10-pagination-from-day-one)
+11. [Filtering, sorting and searching need guardrails](#11-filtering-sorting-and-searching-need-guardrails)
+12. [Make operations retry-safe](#12-make-operations-retry-safe)
+13. [Optimistic concurrency](#13-optimistic-concurrency)
+14. [Rate limiting](#14-rate-limiting)
+15. [Protect sensitive business operations](#15-protect-sensitive-business-operations)
+16. [Secrets and credentials](#16-secrets-and-credentials)
+17. [TLS everywhere](#17-tls-everywhere)
+18. [Don't leak implementation details](#18-dont-leak-implementation-details)
+19. [Observability is part of the API](#19-observability-is-part-of-the-api)
+20. [Monitor business metrics as well](#20-monitor-business-metrics-as-well)
+21. [Define SLOs](#21-define-slos)
+22. [Design for dependency failures](#22-design-for-dependency-failures)
+23. [Separate synchronous and asynchronous operations](#23-separate-synchronous-and-asynchronous-operations)
+24. [API Gateway](#24-api-gateway)
+25. [Don't put business authorization exclusively in the gateway](#25-dont-put-business-authorization-exclusively-in-the-gateway)
+26. [API documentation](#26-api-documentation)
+27. [Testing strategy](#27-testing-strategy)
+28. [CI/CD quality gates](#28-cicd-quality-gates)
+29. [API lifecycle management](#29-api-lifecycle-management)
+30. [Enterprise API standards I would establish](#30-enterprise-api-standards-i-would-establish)
+31. [A production architecture](#31-a-production-architecture)
+32. [The most important shift in thinking](#the-most-important-shift-in-thinking)
 
 ---
 
+<a id="1-start-with-the-api-contract"></a>
 # 1. Start with the API contract
 
 Don't start by writing controllers.
@@ -88,8 +90,11 @@ GET /api/v1/customer_addresses_join
 
 The API should represent the **business/domain model**, not your database schema. This makes the API resilient when the underlying implementation changes.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="2-use-openapi-as-the-contract"></a>
 # 2. Use OpenAPI as the contract
 
 Define the API using **OpenAPI**.
@@ -142,8 +147,11 @@ Contract tests
 
 rather than letting the implementation accidentally become the API contract.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="3-authentication-authorization"></a>
 # 3. Authentication ≠ Authorization
 
 This is one of the most important distinctions.
@@ -194,8 +202,11 @@ IsAuthenticated == true
 
 You need authorization at multiple levels.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="4-object-level-authorization-is-critical"></a>
 # 4. Object-level authorization is critical
 
 Consider:
@@ -224,8 +235,11 @@ This is particularly important for public APIs.
 
 OWASP identifies **Broken Object Level Authorization (BOLA)** as API Security Top 10 risk #1.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="5-never-trust-client-supplied-data"></a>
 # 5. Never trust client-supplied data
 
 Validate everything:
@@ -264,8 +278,11 @@ actual page size = 100
 
 OWASP specifically calls out unrestricted resource consumption as an API risk.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="6-establish-a-consistent-http-semantics"></a>
 # 6. Establish a consistent HTTP semantics
 
 Use HTTP methods consistently.
@@ -304,8 +321,11 @@ POST /createCustomer
 
 Avoid RPC-style APIs unless the operation genuinely represents an action.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="7-design-status-codes-carefully"></a>
 # 7. Design status codes carefully
 
 Don't return `200 OK` for everything.
@@ -342,8 +362,11 @@ POST /customers
 Location: /api/v1/customers/123
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="8-standardize-errors"></a>
 # 8. Standardize errors
 
 Don't return this:
@@ -373,8 +396,11 @@ For example:
 
 This gives developers something they can program against.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="9-version-your-api"></a>
 # 9. Version your API
 
 A public API can live for **many years**.
@@ -414,8 +440,11 @@ Potentially breaking:
     Make optional field mandatory
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="10-pagination-from-day-one"></a>
 # 10. Pagination from day one
 
 Never design:
@@ -457,8 +486,11 @@ rather than relying exclusively on:
 
 Microsoft recommends server-side paging even where it may not initially appear necessary, because introducing it later can become a breaking change.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="11-filtering-sorting-and-searching-need-guardrails"></a>
 # 11. Filtering, sorting and searching need guardrails
 
 This is particularly important for enterprise APIs.
@@ -492,8 +524,11 @@ Maximum execution time
 
 Otherwise clients can accidentally—or deliberately—create extremely expensive queries.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="12-make-operations-retry-safe"></a>
 # 12. Make operations retry-safe
 
 This is a **major enterprise production concern**.
@@ -547,8 +582,11 @@ return previous result
 
 Microsoft's API guidance explicitly recommends idempotency and repeatability mechanisms for operations that need safe retries.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="13-optimistic-concurrency"></a>
 # 13. Optimistic concurrency
 
 For updates, consider:
@@ -596,8 +634,11 @@ User B changes X → X2
 User B accidentally overwrites User A
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="14-rate-limiting"></a>
 # 14. Rate limiting
 
 Public APIs **must assume abusive clients exist**.
@@ -635,8 +676,11 @@ API
 
 OWASP specifically identifies unrestricted resource consumption and abuse of sensitive business flows as API risks.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="15-protect-sensitive-business-operations"></a>
 # 15. Protect sensitive business operations
 
 Some operations are inherently more dangerous.
@@ -666,8 +710,11 @@ Business rules
 
 This is different from simply protecting the endpoint with authentication.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="16-secrets-and-credentials"></a>
 # 16. Secrets and credentials
 
 Never:
@@ -690,8 +737,11 @@ Kubernetes Secrets + external secret manager
 
 And rotate credentials.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="17-tls-everywhere"></a>
 # 17. TLS everywhere
 
 Public APIs should be:
@@ -714,8 +764,11 @@ Database / internal services
 
 Don't expose sensitive traffic over plain HTTP.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="18-dont-leak-implementation-details"></a>
 # 18. Don't leak implementation details
 
 Bad:
@@ -741,8 +794,11 @@ Your logs can contain the technical exception.
 
 The client shouldn't.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="19-observability-is-part-of-the-api"></a>
 # 19. Observability is part of the API
 
 Every production request should be traceable.
@@ -789,8 +845,11 @@ Logs
 Application Insights / Grafana / Datadog / etc.
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="20-monitor-business-metrics-as-well"></a>
 # 20. Monitor business metrics as well
 
 Don't only monitor:
@@ -822,8 +881,11 @@ HTTP 200 = 99.99%
 
 and still have a serious business problem.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="21-define-slos"></a>
 # 21. Define SLOs
 
 For an enterprise public API, define things such as:
@@ -847,8 +909,11 @@ Are dependencies included?
 What happens during planned maintenance?
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="22-design-for-dependency-failures"></a>
 # 22. Design for dependency failures
 
 Suppose:
@@ -888,8 +953,11 @@ POST /payment
 
 should **not** blindly retry unless the operation is safely idempotent.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="23-separate-synchronous-and-asynchronous-operations"></a>
 # 23. Separate synchronous and asynchronous operations
 
 If something takes 30 seconds, don't necessarily keep the HTTP request open.
@@ -924,8 +992,11 @@ Eventually:
 
 This is much more resilient for long-running enterprise operations.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="24-api-gateway"></a>
 # 24. API Gateway
 
 For a public API, I would generally put an API gateway/API management layer in front.
@@ -959,8 +1030,11 @@ For example:
 
 The gateway should handle **cross-cutting concerns**, while business rules remain inside the service.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="25-dont-put-business-authorization-exclusively-in-the-gateway"></a>
 # 25. Don't put business authorization exclusively in the gateway
 
 For example:
@@ -979,8 +1053,11 @@ Otherwise someone may bypass the gateway through another internal route.
 
 OWASP's API risks heavily emphasize authorization at object, property and function levels.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="26-api-documentation"></a>
 # 26. API documentation
 
 A production API should have documentation covering:
@@ -1007,8 +1084,11 @@ OpenAPI is the machine-readable layer.
 
 Your developer portal is the human-readable layer.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="27-testing-strategy"></a>
 # 27. Testing strategy
 
 Don't just write unit tests.
@@ -1065,8 +1145,11 @@ Sensitive data exposure
 
 OWASP's API Top 10 is an excellent checklist for this.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="28-cicd-quality-gates"></a>
 # 28. CI/CD quality gates
 
 A mature pipeline might look like:
@@ -1117,8 +1200,11 @@ rather than:
 Deploy everything immediately
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="29-api-lifecycle-management"></a>
 # 29. API lifecycle management
 
 This is frequently forgotten.
@@ -1164,8 +1250,11 @@ Clients should receive sufficient notice.
 
 Also maintain an **API inventory**. OWASP explicitly lists improper inventory management as a major API security risk.
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="30-enterprise-api-standards-i-would-establish"></a>
 # 30. Enterprise API standards I would establish
 
 If I were designing an organization's API platform, I'd create a mandatory standard like this:
@@ -1254,8 +1343,11 @@ If I were designing an organization's API platform, I'd create a mandatory stand
 ✓ Rollback
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
+<a id="31-a-production-architecture"></a>
 # 31. A production architecture
 
 Putting everything together:
@@ -1315,9 +1407,12 @@ Putting everything together:
                     └────────────────────┘
 ```
 
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
+
 ---
 
-## The most important shift in thinking
+<a id="the-most-important-shift-in-thinking"></a>
+## 32. The most important shift in thinking
 
 Given your background with **.NET, microservices, Azure Service Bus, CQRS/event sourcing and RavenDB**, you already know how to build backend services.
 
@@ -1352,3 +1447,5 @@ The public contract should remain stable:
 That is one of the biggest differences between an **internal REST API** and a **production-grade public API**.
 
 For your situation, I'd learn this as a **full API engineering discipline**, not merely REST conventions. A particularly good reference set is Microsoft's REST API Guidelines plus OWASP API Security Top 10 and RFC 9457.
+
+<div align="right"><a href="#table-of-contents">↑ Back to Top</a></div>
