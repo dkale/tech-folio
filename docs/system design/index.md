@@ -5,6 +5,7 @@ System design guides, architecture notes, and interview preparation.
 - [Service Bus Backpressure and Throttling](%21%20TODO_%20service_bus_backpressure_and_throttling.md)
 - [Advanced System Design Interview Q&A](%21%21%2050_advanced_system_design_interview_qna.md)
 - [Azure Guide](azure_guide.md)
+- [BookMyShow Microservice Architecture Design](BookMyShow_Microservice_Architecture_Design.md)
 - [CQRS Interview Questions](CQRS_%20Interview%20Questions.md)
 - [CQRS Overview](CQRS_%20Overview.md)
 - [Elevator System Design Interview Guide](Elevator_System_Design_Interview_Guide.md)
